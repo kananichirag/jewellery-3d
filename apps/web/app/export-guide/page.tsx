@@ -1,15 +1,7 @@
-import { SiteFooter, SiteNav } from '@/components/SiteChrome';
-import { renderDoc } from '@/lib/markdown';
+import DocPage from '@/components/site/DocPage';
 
 export const metadata = { title: 'CAD export guide' };
 
-export default async function Page() {
-  const html = await renderDoc('jeweller-export-guide.md');
-  return (
-    <div className="site">
-      <SiteNav />
-      <main className="container prose" dangerouslySetInnerHTML={{ __html: html }} />
-      <SiteFooter />
-    </div>
-  );
+export default function Page() {
+  return <DocPage file="jeweller-export-guide.md" eyebrow="Guide" gem="round" />;
 }

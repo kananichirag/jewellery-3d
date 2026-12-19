@@ -1,15 +1,7 @@
-import { SiteFooter, SiteNav } from '@/components/SiteChrome';
-import { renderDoc } from '@/lib/markdown';
+import DocPage from '@/components/site/DocPage';
 
 export const metadata = { title: 'Delete your account' };
 
-export default async function Page() {
-  const html = await renderDoc('account-deletion.md');
-  return (
-    <div className="site">
-      <SiteNav />
-      <main className="container prose" dangerouslySetInnerHTML={{ __html: html }} />
-      <SiteFooter />
-    </div>
-  );
+export default function Page() {
+  return <DocPage file="account-deletion.md" eyebrow="Account" gem="cushion" />;
 }
