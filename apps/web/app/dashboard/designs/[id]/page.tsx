@@ -257,13 +257,13 @@ export default function Studio() {
   const stoneKeys = useMemo(() => parts.filter((p) => p.partType === 'stone').map((p) => p.meshKey), [parts]);
 
   if (err && !d) return <div className="s-state error">{err}</div>;
-  if (!d) return <div className="s-state"><div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} /></div></div>;
+  if (!d) return <div className="s-state"><div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} letter={BRAND} /></div></div>;
 
   if (d.status === 'processing' || d.status === 'failed') {
     return (
       <div className="s-state">
         <div className="card">
-          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.4))' }}><LogoMark size={64} /></div>
+          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.4))' }}><LogoMark size={64} letter={BRAND} /></div>
           <h2 style={{ margin: 0 }}>{d.title}</h2>
           {d.status === 'processing' ? (
             <>
@@ -336,9 +336,9 @@ export default function Studio() {
         {dirty && <span className="small muted unsaved">Unsaved changes</span>}
         <button className="btn sm" disabled={busy || !dirty} onClick={save}>Save</button>
         {live ? (
-          <button className="btn gold sm" onClick={() => setTab('share')}><I.share width={15} /> Share design</button>
+          <button className="btn gold sm" onClick={() => setTab('share')} aria-label="Share design"><I.share width={15} /> <span className="lbl">Share design</span></button>
         ) : (
-          <button className="btn gold sm" disabled={busy} onClick={() => publish(true)}><I.sparkle width={15} /> Publish &amp; share</button>
+          <button className="btn gold sm" disabled={busy} onClick={() => publish(true)} aria-label="Publish and share"><I.sparkle width={15} /> <span className="lbl">Publish &amp; share</span></button>
         )}
       </header>
 
@@ -495,7 +495,7 @@ export default function Studio() {
                 </>
               ) : (
                 <div className="share-hero" style={{ textAlign: 'center', justifyItems: 'center' }}>
-                  <LogoMark size={48} />
+                  <LogoMark size={48} letter={BRAND} />
                   <h3 style={{ margin: 0 }}>Not live yet</h3>
                   <p className="help" style={{ margin: 0 }}>Publish to get a link, a QR card and a ready-to-send WhatsApp message.</p>
                   <button className="btn gold" disabled={busy} onClick={() => publish(true)}><I.sparkle width={16} /> Publish now</button>

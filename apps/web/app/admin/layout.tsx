@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { BRAND } from '@/lib/config';
 import { LogoMark } from '@j3d/ui';
 import { AppShell, type NavItem } from '@/components/AppShell';
 import { MeProvider, useMe } from '@/components/MeContext';
@@ -19,7 +20,7 @@ function Gate({ children }: { children: React.ReactNode }) {
     return (
       <div className="boot">
         <div className="empty" style={{ maxWidth: 480 }}>
-          <LogoMark size={56} />
+          <LogoMark size={56} letter={BRAND} />
           <h2 style={{ marginTop: 18 }}>Admins only</h2>
           <p className="muted">This area is for the platform team. Run <code>pnpm make-admin {me.user.email}</code> on the server to get access.</p>
           <Link href="/dashboard" className="btn gold">Back to my studio</Link>

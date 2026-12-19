@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
+import { BRAND } from '@/lib/config';
 import { LogoMark } from '@j3d/ui';
 import { AddCard, DesignCard } from '@/components/DesignCard';
 import { I } from '@/components/Icons';
@@ -48,7 +49,7 @@ export default function MyDesigns() {
         <p className="muted">Loading your collection…</p>
       ) : designs.length === 0 ? (
         <div className="empty">
-          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.35))' }}><LogoMark size={72} /></div>
+          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.35))' }}><LogoMark size={72} letter={BRAND} /></div>
           <h2 style={{ marginTop: 22 }}>No designs yet</h2>
           <p className="muted" style={{ maxWidth: 440, margin: '0 auto 26px' }}>Upload a GLB, STL, OBJ or Rhino file to create your first 360° view.</p>
           <Link href="/dashboard/upload" className="btn gold"><I.upload width={17} /> Upload a CAD file</Link>

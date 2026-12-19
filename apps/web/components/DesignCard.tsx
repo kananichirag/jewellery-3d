@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { LogoMark } from '@j3d/ui';
 import { I } from '@/components/Icons';
 import { ago, inr, type DesignListItem } from '@/lib/api';
-import { API } from '@/lib/config';
+import { API, BRAND } from '@/lib/config';
 
 const STATUS: Record<DesignListItem['status'], string> = { published: 'Live', draft: 'Draft', processing: 'Processing', failed: 'Failed' };
 
@@ -15,7 +15,7 @@ export function DesignCard({ d }: { d: DesignListItem }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`${API}/designs/${d.id}/thumbnail`} alt="" loading="lazy" />
         ) : (
-          <div style={{ opacity: 0.3 }}><LogoMark size={48} /></div>
+          <div style={{ opacity: 0.3 }}><LogoMark size={48} letter={BRAND} /></div>
         )}
         {d.status === 'published' && d.views > 0 && (
           <span className="views"><I.eye width={13} /> {d.views}</span>

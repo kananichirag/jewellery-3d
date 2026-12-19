@@ -180,3 +180,22 @@ input.st-title:focus { outline: none; background: rgba(255,255,255,.06); border-
   .st-logo, .st-sep, .unsaved { display: none; }
   input.st-title { font-size: 18px; min-width: 0; }
 }
+
+/* Phones: the title gets the room; header buttons drop their labels (they keep aria-labels) */
+@media (max-width: 600px) {
+  .st-head { gap: 6px; padding: 0 8px; }
+  input.st-title { flex: 1 1 auto; width: 0; max-width: none; padding: 4px 6px; font-size: 17px; }
+  .st-head .chip-status { padding: 4px 8px; }
+  .st-head .spacer { display: none; }
+  .st-head .btn .lbl { display: none; }
+  .st-head .btn.gold { width: 40px; padding: 0; }
+  .st-head .btn.sm:not(.gold) { padding: 0 12px; }
+}
+
+/* Very small phones (320px): let the zoom slider shrink instead of widening the playbar */
+.playbar { min-width: 0; }
+.playbar input[type=range] { min-width: 0; width: 100%; }
+@media (max-width: 420px) {
+  .playbar { gap: 2px; padding: 6px 8px; }
+  .playbar .zoom-lbl { display: none; }
+}

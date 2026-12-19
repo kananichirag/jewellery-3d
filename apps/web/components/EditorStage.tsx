@@ -2,6 +2,7 @@
 import { forwardRef, useEffect, useState } from 'react';
 import type * as THREE from 'three';
 import { JewelleryStage, parseGlb, type StageHandle } from '@j3d/materials';
+import { BRAND } from '@/lib/config';
 import { LogoMark } from '@j3d/ui';
 import { api } from '@/lib/api';
 
@@ -33,7 +34,7 @@ const EditorStage = forwardRef<StageHandle, Props>(function EditorStage({ design
   if (!model)
     return (
       <div className="s-loading">
-        <div><LogoMark size={54} /></div>
+        <div><LogoMark size={54} letter={BRAND} /></div>
       </div>
     );
   return <JewelleryStage ref={ref} model={model} preserveDrawingBuffer {...p} />;

@@ -6,7 +6,7 @@ import { Bars, LineChart, Legend } from '@/components/Charts';
 import { I } from '@/components/Icons';
 import { api, compact } from '@/lib/api';
 import { pct, type Analytics } from '@/lib/analytics';
-import { API } from '@/lib/config';
+import { API, BRAND } from '@/lib/config';
 
 const SERIES = [
   { label: 'Views', color: '#d4b27a' },
@@ -76,7 +76,7 @@ export default function AnalyticsPage() {
         <div className="panel-head"><h3>By design</h3></div>
         {a && a.designs.length === 0 ? (
           <div className="empty-row">
-            <LogoMark size={40} />
+            <LogoMark size={40} letter={BRAND} />
             <p>No designs yet. <Link href="/dashboard/upload" className="linkish">Upload one</Link></p>
           </div>
         ) : (
@@ -93,7 +93,7 @@ export default function AnalyticsPage() {
                         {d.hasThumbnail
                           // eslint-disable-next-line @next/next/no-img-element
                           ? <img className="mini-thumb" src={`${API}/designs/${d.id}/thumbnail`} alt="" />
-                          : <span className="mini-thumb none"><LogoMark size={20} /></span>}
+                          : <span className="mini-thumb none"><LogoMark size={20} letter={BRAND} /></span>}
                         <b>{d.title}</b>
                       </Link>
                     </td>

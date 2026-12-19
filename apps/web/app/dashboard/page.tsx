@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { BRAND } from '@/lib/config';
 import { LogoMark } from '@j3d/ui';
-import { DiamondArt } from '@/components/Art';
 import { LineChart, Legend } from '@/components/Charts';
 import { AddCard, DesignCard } from '@/components/DesignCard';
 import { I } from '@/components/Icons';
@@ -46,7 +46,12 @@ export default function Home() {
             <Link href="/dashboard/analytics" className="btn ghost"><I.chart width={17} /> View analytics</Link>
           </div>
         </div>
-        <DiamondArt className="art" width={270} />
+        <div className="art relative h-[200px] w-[280px] shrink-0" aria-hidden>
+          <div className="absolute inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(212,178,122,0.22),transparent)]" />
+          <img src="/gems/round.webp" alt="" width={190} height={190} className="absolute top-2 left-12 h-auto w-[180px] animate-float drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] motion-reduce:animate-none" />
+          <img src="/gems/pear-sm.webp" alt="" width={70} height={70} className="absolute top-0 right-2 h-auto w-[64px] rotate-[24deg] opacity-90" />
+          <img src="/gems/emerald-sm.webp" alt="" width={64} height={64} className="absolute bottom-2 left-0 h-auto w-[58px] -rotate-12 opacity-80 blur-[1px]" />
+        </div>
       </section>
 
       <div className="kpis">
@@ -81,7 +86,7 @@ export default function Home() {
           <p className="muted">Loading…</p>
         ) : designs.length === 0 ? (
           <div className="empty">
-            <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.35))' }}><LogoMark size={72} /></div>
+            <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.35))' }}><LogoMark size={72} letter={BRAND} /></div>
             <h2 style={{ marginTop: 22 }}>Your first piece is one upload away</h2>
             <p className="muted" style={{ maxWidth: 440, margin: '0 auto 26px' }}>Upload a GLB, STL, OBJ or Rhino file. About a minute later you&apos;ll have a 360° view to share on WhatsApp.</p>
             <Link href="/dashboard/upload" className="btn gold"><I.upload width={17} /> Upload a CAD file</Link>

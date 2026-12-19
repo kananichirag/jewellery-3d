@@ -1,4 +1,5 @@
 'use client';
+import { motion } from 'motion/react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -27,6 +28,13 @@ export function AppShell({ nav, children, footer, badge }: { nav: NavItem[]; chi
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => setOpen(false), [path]);
+  // Escape closes the mobile sidebar and the user menu
+  useEffect(() => {
+    if (!open && !menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && (setOpen(false), setMenu(false));
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, menu]);
   useEffect(() => {
     if (!menu) return;
     const close = (e: MouseEvent) => !menuRef.current?.contains(e.target as Node) && setMenu(false);
@@ -48,7 +56,7 @@ export function AppShell({ nav, children, footer, badge }: { nav: NavItem[]; chi
 
   return (
     <div className={`shell ${open ? 'nav-open' : ''}`}>
-      <aside className="side">
+      <aside className="side" aria-label="Main navigation">
         <Link href={nav[0]!.href} className="side-logo">
           <Logo name={BRAND} size={24} />
           {badge && <span className="side-badge">{badge}</span>}
@@ -71,12 +79,12 @@ export function AppShell({ nav, children, footer, badge }: { nav: NavItem[]; chi
 
       <div className="main">
         <header className="topbar">
-          <button className="icon-btn burger" onClick={() => setOpen(true)} aria-label="Menu"><I.menu /></button>
+          <button className="icon-btn burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open}><I.menu /></button>
           <Link href="/dashboard" className="top-logo"><Logo name={BRAND} size={20} /></Link>
           <span className="spacer" />
           {me.business.suspended && <span className="chip-status failed">Account suspended</span>}
           <div className="user-menu" ref={menuRef}>
-            <button className="user-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu}>
+            <button className="user-btn" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-haspopup="menu" aria-label="Account menu">
               <span className="avatar">{initials}</span>
               <span className="who">
                 <b>{me.user.name || me.user.email}</b>
@@ -98,7 +106,12 @@ export function AppShell({ nav, children, footer, badge }: { nav: NavItem[]; chi
             )}
           </div>
         </header>
-        <main className="content">{children}</main>
+        <main className="content">
+          {/* page-enter: a short rise on every route change (no exit, so navigation never waits) */}
+          <motion.div key={path} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+            {children}
+          </motion.div>
+        </main>
       </div>
     </div>
   );

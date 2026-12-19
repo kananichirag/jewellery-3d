@@ -54,7 +54,7 @@ export function LineChart({ dates, series, height = 240 }: { dates: string[]; se
           <stop offset="1" stopColor={series[0]?.color} stopOpacity="0" />
         </linearGradient>
       </defs>
-      <g className="grid">
+      <g className="chart-grid">
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
