@@ -1,5 +1,5 @@
 import { ContactShadows, Environment, Lightformer, MeshRefractionMaterial, OrbitControls, PerformanceMonitor } from '@react-three/drei';
-import { Canvas, useThree, type ThreeEvent } from '@react-three/fiber';
+import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Bloom, EffectComposer, ToneMapping } from '@react-three/postprocessing';
 import { Effect, ToneMappingMode } from 'postprocessing';
 import { forwardRef, type ComponentRef, type RefObject, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -29,6 +29,8 @@ export interface StageProps {
   /** Needed to take thumbnails from the canvas */
   preserveDrawingBuffer?: boolean;
   className?: string;
+  /** Called once, after the first frames have really been drawn (shaders compiled, environment baked) */
+  onReady?: () => void;
 }
 
 export interface StageHandle {
@@ -198,6 +200,18 @@ class BackdropEffect extends Effect {
 
 const MIN_DIST = 1.6;
 const MAX_DIST = 16;
+
+/** Fires `onReady` after a few rendered frames: the first one compiles every shader, so earlier the canvas is blank. */
+function ReadySignal({ onReady }: { onReady?: () => void }) {
+  const frames = useRef(0);
+  const done = useRef(false);
+  useFrame(() => {
+    if (done.current || ++frames.current < 3) return;
+    done.current = true;
+    onReady?.();
+  });
+  return null;
+}
 const NO_OVERRIDES: Record<string, string> = {};
 
 export const JewelleryStage = forwardRef<StageHandle, StageProps>(function JewelleryStage(props, ref) {
@@ -274,6 +288,7 @@ export const JewelleryStage = forwardRef<StageHandle, StageProps>(function Jewel
       </Environment>
       <Jewel parts={parts} stoneKeys={stones} metal={metal} stone={stone} overrides={overrides ?? NO_OVERRIDES} quality={quality} onPartClick={onPartClick} highlightKey={highlightKey} />
       <Picker pickRef={pick} />
+      <ReadySignal onReady={props.onReady} />
       <CameraFit controls={controls} radius={props.fitRadius} targetY={props.fitTargetY} fitDist={fitDist} />
       <ContactShadows position={[0, floorY, 0]} opacity={0.35} scale={6} blur={2.6} far={3} frames={1} />
       <OrbitControls
