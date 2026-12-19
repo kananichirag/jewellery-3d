@@ -1,0 +1,32 @@
+/* Facetra dark-luxury theme: tokens + self-hosted fonts (no Google Fonts requests). */
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import '@fontsource-variable/inter';
+
+:root {
+  --onyx: #0a0a0b;
+  --bg: #0c0c0e;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --surface-3: #232328;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --ink: #f4efe6;
+  --ink-2: #d8d1c4;
+  --muted: #8f897f;
+  --gold: #d4b27a;
+  --gold-hi: #f1dcab;
+  --gold-lo: #9a7740;
+  --gold-grad: linear-gradient(135deg, #f3e0b3 0%, #d4b27a 38%, #a98447 72%, #e6cf9b 100%);
+  --gold-glow: 0 0 0 1px rgba(212, 178, 122, 0.35), 0 8px 30px -8px rgba(212, 178, 122, 0.35);
+  --ok: #7fcf9a;
+  --warn: #e7b86a;
+  --err: #ef8a80;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "@j3d/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node ../../scripts/copy-draco.mjs public/draco",
+    "dev": "vite --port 5173 --strictPort",
+    "prebuild": "node ../../scripts/copy-draco.mjs public/draco",
+    "build": "vite build",
+    "preview": "vite preview --port 5173",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@j3d/crypto": "workspace:*",
+    "@j3d/materials": "workspace:*",
+    "@j3d/shared": "workspace:*",
+    "@j3d/ui": "workspace:^",
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
+    "@react-three/postprocessing": "^3.0.0",
+    "postprocessing": "^6.36.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "javascript-obfuscator": "^4.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

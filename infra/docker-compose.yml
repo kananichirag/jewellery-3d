@@ -1,0 +1,91 @@
+# Production stack. Run from the repo root:
+#   docker compose -f infra/docker-compose.yml --env-file .env up -d --build
+# MongoDB: Atlas by default (MONGODB_URI in .env). To self-host instead, add
+#   --profile self-hosted-db  and set MONGODB_URI=mongodb://app:<pw>@mongo:27017/jewel3d?authSource=admin
+name: j3d
+
+x-build: &build
+  context: ..
+  args:
+    NEXT_PUBLIC_API_ORIGIN: ${NEXT_PUBLIC_API_ORIGIN}
+    NEXT_PUBLIC_VIEWER_ORIGIN: ${NEXT_PUBLIC_VIEWER_ORIGIN}
+    NEXT_PUBLIC_BRAND_NAME: ${NEXT_PUBLIC_BRAND_NAME}
+    NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${NEXT_PUBLIC_GOOGLE_CLIENT_ID:-}
+    VITE_API_ORIGIN: ${VITE_API_ORIGIN}
+    VITE_BRAND_NAME: ${VITE_BRAND_NAME}
+    PUBLIC_DOMAIN: ${PUBLIC_DOMAIN}
+
+x-app-env: &app-env
+  env_file: ../.env
+  environment:
+    NODE_ENV: production
+    REDIS_URL: redis://redis:6379
+    STORAGE_DIR: /data/storage
+    CLAMAV_HOST: clamav
+
+services:
+  api:
+    build: { <<: *build, target: api }
+    <<: *app-env
+    volumes: [storage:/data/storage]
+    depends_on: [redis, clamav]
+    restart: unless-stopped
+    networks: [internal]
+
+  worker:
+    build: { <<: *build, target: worker }
+    <<: *app-env
+    volumes: [storage:/data/storage]
+    depends_on: [redis]
+    restart: unless-stopped
+    networks: [internal]
+    deploy: { resources: { limits: { memory: 2g } } }
+
+  web:
+    build: { <<: *build, target: web }
+    env_file: ../.env
+    environment: { NODE_ENV: production }
+    restart: unless-stopped
+    networks: [internal]
+
+  viewer:
+    build: { <<: *build, target: viewer }
+    restart: unless-stopped
+    networks: [internal]
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes", "--save", "60", "1000"]
+    volumes: [redis:/data]
+    restart: unless-stopped
+    networks: [internal]
+
+  clamav:
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    networks: [internal]
+
+  mongo:
+    profiles: [self-hosted-db]
+    image: mongo:8
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: app
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?set MONGO_PASSWORD}
+    volumes: [mongo:/data/db]
+    restart: unless-stopped
+    networks: [internal] # never published to the internet
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/sites:/etc/nginx/conf.d:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
+    depends_on: [api, web, viewer]
+    restart: unless-stopped
+    networks: [internal]
+
+volumes: { storage: {}, redis: {}, mongo: {} }
+networks: { internal: {} }

@@ -1,0 +1,17 @@
+{
+  "name": "@j3d/server-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p ." },
+  "dependencies": {
+    "@j3d/crypto": "workspace:*",
+    "@j3d/shared": "workspace:*",
+    "dotenv": "^17.0.0",
+    "mongoose": "^9.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": { "@types/node": "^22.0.0" }
+}

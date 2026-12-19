@@ -1,0 +1,12 @@
+node_modules
+.env
+.env.*
+!.env.example
+dist
+.next
+storage/
+*.log
+.DS_Store
+samples/
+apps/*/public/draco/
+*.tsbuildinfo

@@ -1,0 +1,5 @@
+export const API = process.env.NEXT_PUBLIC_API_ORIGIN ?? 'http://localhost:4000';
+export const VIEWER = process.env.NEXT_PUBLIC_VIEWER_ORIGIN ?? 'http://localhost:5173';
+export const BRAND = process.env.NEXT_PUBLIC_BRAND_NAME ?? 'Facetra';
+export const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ?? '';
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '';

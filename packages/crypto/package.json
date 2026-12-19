@@ -1,0 +1,12 @@
+{
+  "name": "@j3d/crypto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./node": "./src/node.ts",
+    "./browser": "./src/browser.ts"
+  },
+  "scripts": { "typecheck": "tsc -p ." },
+  "devDependencies": { "@types/node": "^22.0.0" }
+}
