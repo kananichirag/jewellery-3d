@@ -1,32 +1,101 @@
-/* Facetra dark-luxury theme: tokens + self-hosted fonts (no Google Fonts requests). */
-@import '@fontsource/cormorant-garamond/500.css';
-@import '@fontsource/cormorant-garamond/600.css';
-@import '@fontsource/cormorant-garamond/500-italic.css';
-@import '@fontsource-variable/inter';
+/*
+ * Facetra design tokens: "Onyx & Champagne, with Diamond Fire".
+ * Shared by the web app (apps/web) and the buyer viewer (apps/viewer). Fonts are self-hosted (no Google Fonts requests).
+ *
+ *   Onyx        warm near-blacks for backgrounds and surfaces (jewellery is shot on dark velvet)
+ *   Champagne   the brand gold: primary actions, active states, highlights
+ *   Ice         the cool light inside a diamond: "live 3D" and informational cues
+ *   Fire        the prismatic flash of a brilliant cut: hairlines and sparkles only, never large fills
+ *
+ * Existing variable names (--bg, --surface, --gold, --ink, …) are part of the public API of this file: keep them.
+ */
+/* Type pairing: Bodoni Moda (high-contrast fashion serif, optical sizes 6–96) for display, Manrope for text and UI. */
+@import '@fontsource-variable/bodoni-moda/opsz.css';
+@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+@import '@fontsource-variable/manrope/wght.css';
 
 :root {
+  /* ── Onyx (neutrals) ─────────────────────────────────── */
   --onyx: #0a0a0b;
   --bg: #0c0c0e;
+  --bg-raised: #0f0f12;
   --surface: #131316;
   --surface-2: #1a1a1e;
   --surface-3: #232328;
   --line: rgba(255, 255, 255, 0.07);
   --line-strong: rgba(255, 255, 255, 0.14);
+
+  /* ── Ivory (text) ────────────────────────────────────── */
   --ink: #f4efe6;
   --ink-2: #d8d1c4;
   --muted: #8f897f;
+  --faint: #5f5a53;
+
+  /* ── Champagne gold (brand) ──────────────────────────── */
   --gold: #d4b27a;
   --gold-hi: #f1dcab;
   --gold-lo: #9a7740;
+  --gold-ink: #1b1407; /* text on gold */
+  --gold-a08: rgba(212, 178, 122, 0.08);
+  --gold-a15: rgba(212, 178, 122, 0.15);
+  --gold-a30: rgba(212, 178, 122, 0.3);
+  --gold-a50: rgba(212, 178, 122, 0.5);
   --gold-grad: linear-gradient(135deg, #f3e0b3 0%, #d4b27a 38%, #a98447 72%, #e6cf9b 100%);
   --gold-glow: 0 0 0 1px rgba(212, 178, 122, 0.35), 0 8px 30px -8px rgba(212, 178, 122, 0.35);
+
+  /* ── Diamond ice + fire (accents) ────────────────────── */
+  --ice: #cfe0f2;
+  --ice-lo: #8fa9c4;
+  --ice-a10: rgba(207, 224, 242, 0.1);
+  --ice-a25: rgba(207, 224, 242, 0.25);
+  --fire: linear-gradient(90deg, #f3dcae 0%, #f2b8c6 28%, #b9c8f6 55%, #a9e3d6 78%, #f3dcae 100%);
+
+  /* ── Status ──────────────────────────────────────────── */
   --ok: #7fcf9a;
   --warn: #e7b86a;
   --err: #ef8a80;
+  --wa: #25d366;
+
+  /* ── Type ────────────────────────────────────────────── */
+  --serif: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
+  --sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 18px;
+  --fs-display: clamp(40px, 6vw, 84px);
+  --fs-h1: clamp(34px, 4.4vw, 60px);
+  --fs-h2: clamp(28px, 3.2vw, 44px);
+  --fs-h3: 22px;
+
+  /* ── Space (4px grid) ────────────────────────────────── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --section-y: clamp(64px, 9vw, 120px);
+  --gutter: clamp(18px, 4vw, 28px);
+
+  /* ── Shape + depth ───────────────────────────────────── */
+  --radius-sm: 10px;
   --radius: 14px;
   --radius-lg: 22px;
-  --serif: 'Cormorant Garamond', 'Times New Roman', serif;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius-xl: 32px;
+  --shadow-1: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  --shadow-2: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  --shadow-3: 0 40px 100px -40px rgba(0, 0, 0, 0.95);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px rgba(212, 178, 122, 0.75);
+
+  /* ── Motion + layers ─────────────────────────────────── */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --z-nav: 50;
+  --z-drawer: 60;
+  --z-dialog: 1000;
+
   color-scheme: dark;
 }

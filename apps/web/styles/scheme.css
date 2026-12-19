@@ -1,0 +1,102 @@
+/*
+ * Colour schemes ("Maison & Vitrine").
+ *   :root (theme.css)  dark onyx: the app, studio and admin (a jeweller's display case)
+ *   .theme-light       "Maison": ivory pages for marketing, auth and legal
+ *   .theme-dark        "Vitrine": a dark island inside a light page, wherever stones must sparkle
+ * Both scopes re-declare the same variables, so legacy classes and Tailwind utilities follow automatically.
+ */
+.theme-light {
+  --onyx: #ffffff;
+  --bg: #f8f5ef;
+  --bg-raised: #fbf9f5;
+  --surface: #ffffff;
+  --surface-2: #f3eee5;
+  --surface-3: #e8e0d2;
+  --line: rgba(40, 30, 14, 0.09);
+  --line-strong: rgba(40, 30, 14, 0.17);
+
+  --ink: #16120c;
+  --ink-2: #3f382e;
+  --muted: #756c60;
+  --faint: #a39a8d;
+
+  /* antique gold: champagne is too pale to read on ivory, so text/accents use a deeper tone */
+  --gold: #94702f;
+  --gold-hi: #84621f;
+  --gold-lo: #6b4f1c;
+  --gold-a08: rgba(148, 112, 47, 0.07);
+  --gold-a15: rgba(148, 112, 47, 0.14);
+  --gold-a30: rgba(148, 112, 47, 0.28);
+  --gold-a50: rgba(148, 112, 47, 0.5);
+  /* gold *text* on ivory needs a deeper gradient than the champagne used for buttons */
+  --gold-text-grad: linear-gradient(120deg, #a7823c 0%, #8a6522 45%, #b58d45 75%, #7a5a1f 100%);
+
+  --ice: #3f6b95;
+  --ice-lo: #6e8fb0;
+  --ice-a10: rgba(63, 107, 149, 0.08);
+  --ice-a25: rgba(63, 107, 149, 0.22);
+
+  --ok: #2c8452;
+  --warn: #a5680f;
+  --err: #c0453a;
+
+  --shadow-1: 0 12px 30px -18px rgba(70, 48, 12, 0.28);
+  --shadow-2: 0 30px 60px -32px rgba(70, 48, 12, 0.35);
+  --shadow-3: 0 50px 100px -40px rgba(70, 48, 12, 0.4);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px rgba(148, 112, 47, 0.65);
+
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.theme-dark {
+  --onyx: #0a0a0b;
+  --bg: #0c0c0e;
+  --bg-raised: #0f0f12;
+  --surface: #131316;
+  --surface-2: #1a1a1e;
+  --surface-3: #232328;
+  --line: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --ink: #f4efe6;
+  --ink-2: #d8d1c4;
+  --muted: #8f897f;
+  --faint: #5f5a53;
+  --gold: #d4b27a;
+  --gold-hi: #f1dcab;
+  --gold-lo: #9a7740;
+  --gold-a08: rgba(212, 178, 122, 0.08);
+  --gold-a15: rgba(212, 178, 122, 0.15);
+  --gold-a30: rgba(212, 178, 122, 0.3);
+  --gold-a50: rgba(212, 178, 122, 0.5);
+  --gold-text-grad: var(--gold-grad);
+  --ice: #cfe0f2;
+  --ice-lo: #8fa9c4;
+  --ice-a10: rgba(207, 224, 242, 0.1);
+  --ice-a25: rgba(207, 224, 242, 0.25);
+  --ok: #7fcf9a;
+  --warn: #e7b86a;
+  --err: #ef8a80;
+  --shadow-1: 0 10px 30px -18px rgba(0, 0, 0, 0.8);
+  --shadow-2: 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  --shadow-3: 0 40px 100px -40px rgba(0, 0, 0, 0.95);
+  --focus: 0 0 0 2px var(--bg), 0 0 0 4px rgba(212, 178, 122, 0.75);
+  color-scheme: dark;
+  color: var(--ink);
+}
+
+/* Legacy components with hard-coded dark values, adjusted for ivory pages */
+.theme-light ::selection { background: rgba(148, 112, 47, 0.22); }
+.theme-light .card { background: var(--surface); box-shadow: var(--shadow-1); }
+.theme-light .icon-btn:hover { background: rgba(40, 30, 14, 0.06); }
+.theme-light .btn { background: var(--surface); }
+.theme-light .btn.ghost { background: transparent; }
+.theme-light .btn.gold { background: var(--gold-grad); background-size: 160% 160%; color: var(--gold-ink); box-shadow: 0 12px 28px -14px rgba(148, 112, 47, 0.75); }
+.theme-light .btn:hover { border-color: var(--gold-a50); }
+.theme-light .btn.dark { background: #16120c; color: #f8f5ef; border-color: #16120c; }
+.theme-light .btn.dark:hover { background: #2a2219; }
+.theme-light input:focus, .theme-light select:focus, .theme-light textarea:focus { box-shadow: 0 0 0 3px var(--gold-a15); }
+@media (pointer: fine) {
+  .theme-light * { scrollbar-color: var(--surface-3) transparent; }
+}
