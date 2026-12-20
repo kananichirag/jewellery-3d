@@ -59,7 +59,7 @@ Workspace packages are consumed **as TypeScript source** (`exports` point at `sr
 
 ### Request and data flow
 
-1. **Upload**: `POST /uploads`, then `PUT /uploads/:id/chunk?index=n` (5 MB chunks), then `POST /uploads/:id/complete`. On complete, the API sniffs magic bytes (`lib/sniff.ts`), runs the ClamAV scan, stores the original encrypted, creates a `Design` with status `processing`, and enqueues `{ designId }`.
+1. **Upload**: `POST /uploads`, then `PUT /uploads/:id/chunk?index=n` (4 MB chunks), then `POST /uploads/:id/complete`. On complete, the API sniffs magic bytes (`lib/sniff.ts`), runs the ClamAV scan, stores the original encrypted, creates a `Design` with status `processing`, and enqueues `{ designId }`.
 2. **Worker** sets the status to `draft` and fills `design.parts` (`meshKey`, original `label`, `partType`), or to `failed` with a user-facing `error`. Throwing a `UserError` marks the design failed without a retry. Any other error is retried by BullMQ.
 3. **Studio** (web) edits parts, materials, settings and price through `PATCH /designs/:id`. `POST /designs/:id/publish` creates a `ShareLink`.
 4. **Viewer**: `GET /v/:linkId/config` returns a compiled, minimal `ViewerConfig` (`lib/compile.ts`). `POST /v/:linkId/token` returns a ~60 s HMAC token and a per-session AES key. `GET /v/:linkId/chunk/:n` returns 256 KB chunks re-encrypted with that key.
@@ -96,4 +96,5 @@ Workspace packages are consumed **as TypeScript source** (`exports` point at `sr
   - Every page must work from 320px wide with no horizontal scroll. New markup uses Tailwind breakpoints (`sm` 640, `md` 768, `lg` 1024, plus `min-[1100px]` for the header); legacy CSS uses 420/520/600/760/860/900/960/1020/1100px.
 - **Next.js 16**: read `apps/web/AGENTS.md`. APIs differ from older versions; check `node_modules/next/dist/docs/` before writing Next-specific code. `next dev` may re-add that file's managed block; that's expected.
 - `predev` and `prebuild` copy the three.js Draco decoder into `apps/{web,viewer}/public/draco` (gitignored).
+- **Development hosting** (`docs/DEPLOY_DEV.md`): web + viewer on Vercel, API + worker in one free Render service (`render.yaml`, `infra/render/Dockerfile`, `infra/render/start.mjs` runs both processes), MongoDB Atlas. Because `vercel.app` is a public suffix, the dashboard calls `/api/*` on its own domain and `next.config.ts` rewrites it to `API_PROXY_TARGET` (set `NEXT_PUBLIC_API_ORIGIN=/api`); unset locally. Upload chunks are 4 MB to stay under proxy body limits. Render's free disk is wiped on restart.
 - Generated or local folders that stay out of git: `storage/`, `samples/`, `.env`, `dist`, `.next`.

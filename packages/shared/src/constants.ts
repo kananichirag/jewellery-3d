@@ -1,7 +1,7 @@
 /** The 360° stage is always shown on white (product-photo style), in the studio and for buyers. */
 export const STAGE_BACKGROUND = '#ffffff';
 
-export const UPLOAD_CHUNK_SIZE = 5 * 1024 * 1024; // 5 MB upload chunks
+export const UPLOAD_CHUNK_SIZE = 4 * 1024 * 1024; // 4 MB upload chunks (stays under proxy limits such as Vercel's 4.5 MB)
 export const VIEWER_CHUNK_SIZE = 256 * 1024; // 256 KB encrypted viewer chunks
 export const VIEWER_TOKEN_TTL_S = 60;
 export const ALLOWED_UPLOAD_EXT = ['glb', 'gltf', 'stl', 'obj', '3dm'] as const;

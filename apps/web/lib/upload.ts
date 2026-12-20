@@ -2,7 +2,7 @@
 import { api } from './api';
 import { API } from './config';
 
-/** Chunked, resumable upload (5 MB chunks, 3 retries each). Returns the new design id. */
+/** Chunked, resumable upload (chunk size from the API, 4 MB; 3 retries each). Returns the new design id. */
 export async function uploadDesign(file: File, title: string, onProgress: (p: number) => void): Promise<string> {
   const start = await api<{ uploadId: string; chunkSize: number; totalChunks: number }>('/uploads', {
     method: 'POST',

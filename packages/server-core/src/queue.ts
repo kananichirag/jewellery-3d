@@ -13,5 +13,7 @@ export function redisConnection() {
     password: u.password || undefined,
     username: u.username || undefined,
     maxRetriesPerRequest: null,
+    // rediss:// (TLS) for hosted Redis such as Upstash; plain redis:// for local and private networks
+    ...(u.protocol === 'rediss:' ? { tls: {} } : {}),
   };
 }

@@ -10,6 +10,16 @@ const config: NextConfig = {
   outputFileTracingRoot: resolve(process.cwd(), '../..'),
   transpilePackages: ['@j3d/materials', '@j3d/shared', '@j3d/ui'],
   poweredByHeader: false,
+  /**
+   * Hosted API on another site (e.g. Render while we're on vercel.app): the browser talks to /api on this domain and
+   * Vercel forwards it, so the session cookie is first-party (vercel.app is a public suffix, so a cookie from
+   * *.onrender.com would never reach the dashboard). Set API_PROXY_TARGET=https://<api-host> and
+   * NEXT_PUBLIC_API_ORIGIN=/api. Unset (local dev, own domain) = no rewrite.
+   */
+  async rewrites() {
+    const target = process.env.API_PROXY_TARGET?.replace(/\/+$/, '');
+    return target ? [{ source: '/api/:path*', destination: `${target}/:path*` }] : [];
+  },
   productionBrowserSourceMaps: false,
   async headers() {
     return [
