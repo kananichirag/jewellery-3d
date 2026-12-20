@@ -350,12 +350,12 @@ importers:
 
   packages/ui:
     dependencies:
-      '@fontsource-variable/bodoni-moda':
+      '@fontsource-variable/jost':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource-variable/manrope':
-        specifier: ^5.3.2
-        version: 5.3.2
+      '@fontsource-variable/newsreader':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@j3d/shared':
         specifier: workspace:*
         version: link:../shared
@@ -814,11 +814,11 @@ packages:
   '@fastify/rate-limit@10.3.0':
     resolution: {integrity: sha512-eIGkG9XKQs0nyynatApA3EVrojHOuq4l6fhB4eeCk4PIOeadvOJz9/4w3vGI44Go17uaXOWEcPkaD8kuKm7g6Q==}
 
-  '@fontsource-variable/bodoni-moda@5.3.1':
-    resolution: {integrity: sha512-EqTx5JD+f4foczINhaKWY4JyuPsrQh6O4cpnDXcIoWR65OI/R0ApYGBOBZsx5eAe0fdg6rnlk3OKvRR76aSdPg==}
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
 
-  '@fontsource-variable/manrope@5.3.2':
-    resolution: {integrity: sha512-j5bkPIJfdCdwLbeqxTn+/eCWEA5MYDC47nQTQI55OaXT6JfjjeHZpSkFpVsEVHaZC9DU63RITWnw0UDoro6raw==}
+  '@fontsource-variable/newsreader@5.3.1':
+    resolution: {integrity: sha512-4Q0C5ZKVhL2s6H89ZGsbqdSkA7mc4mcbjw1281TLggSU5ukNrCmF4Ut+4FQmirV/uXzqJ8bw68oe6xRs+tDf3A==}
 
   '@gltf-transform/core@4.5.1':
     resolution: {integrity: sha512-OWgBYssKHKoXMIrMb2N20jXqWRnMP9HdtcTFQBEAJtz4P+OOxx5fozl5eAeK7nktIs5uDE/lu4NbkE5VCZaR9g==}
@@ -3541,9 +3541,9 @@ snapshots:
       fastify-plugin: 5.1.0
       toad-cache: 3.7.4
 
-  '@fontsource-variable/bodoni-moda@5.3.1': {}
+  '@fontsource-variable/jost@5.3.1': {}
 
-  '@fontsource-variable/manrope@5.3.2': {}
+  '@fontsource-variable/newsreader@5.3.1': {}
 
   '@gltf-transform/core@4.5.1':
     dependencies:

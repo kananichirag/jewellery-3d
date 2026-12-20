@@ -51,7 +51,7 @@ export function SiteFooter() {
         {/* closing line */}
         <div className="flex flex-col gap-8 border-b border-line py-16 md:flex-row md:items-end md:justify-between lg:py-20">
           <div className="grid gap-4">
-            <p className="m-0 max-w-xl font-serif text-[clamp(30px,4.2vw,52px)] leading-[1.05] font-normal">
+            <p className="m-0 max-w-xl font-serif text-[clamp(30px,4.2vw,52px)] leading-[1.05] font-display">
               Every design, <em className="text-gold-grad">in brilliant 360°.</em>
             </p>
             <p className="m-0 flex flex-wrap gap-x-5 gap-y-1.5 text-[13.5px] text-muted">

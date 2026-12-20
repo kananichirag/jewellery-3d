@@ -71,7 +71,7 @@ export default function Hero() {
             as="h1"
             immediate
             delay={0.15}
-            className="m-0 font-serif text-[clamp(42px,6.2vw,86px)] leading-[1] font-normal tracking-[-0.025em]"
+            className="m-0 font-serif text-[clamp(42px,6.2vw,86px)] leading-[1] font-display tracking-[-0.025em]"
             parts={[{ text: 'Every design,', br: true }, { text: 'in brilliant', className: 'italic text-gold-grad' }, '360°.']}
           />
 

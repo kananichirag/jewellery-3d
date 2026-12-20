@@ -71,7 +71,7 @@ export default function CutsGallery() {
                 />
               </div>
               <div className="grid gap-2">
-                <h3 className="m-0 font-serif text-[26px] font-normal">{c.name}</h3>
+                <h3 className="m-0 font-serif text-[26px] font-display">{c.name}</h3>
                 <p className="m-0 text-[14px] leading-relaxed text-muted">{c.note}</p>
               </div>
             </article>

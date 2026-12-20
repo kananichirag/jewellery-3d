@@ -27,7 +27,7 @@ export default function Pricing() {
                   </>
                 )}
                 <div className="grid gap-1">
-                  <h3 className="m-0 font-serif text-[30px] font-normal">{p.name}</h3>
+                  <h3 className="m-0 font-serif text-[30px] font-display">{p.name}</h3>
                   <span className="text-[13.5px] text-muted">{p.note}</span>
                 </div>
                 <div className={`font-serif text-[52px] leading-none ${best ? 'text-gold-grad' : ''}`}>{p.price}</div>

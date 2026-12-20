@@ -9,10 +9,16 @@
  *
  * Existing variable names (--bg, --surface, --gold, --ink, …) are part of the public API of this file: keep them.
  */
-/* Type pairing: Bodoni Moda (high-contrast fashion serif, optical sizes 6–96) for display, Manrope for text and UI. */
-@import '@fontsource-variable/bodoni-moda/opsz.css';
-@import '@fontsource-variable/bodoni-moda/opsz-italic.css';
-@import '@fontsource-variable/manrope/wght.css';
+/*
+ * Type pairing (both OFL, self-hosted):
+ *   Newsreader  editorial serif with optical sizes 6–72 and a true italic: headings, prices, numbers
+ *   Jost        Futura-lineage geometric sans, the classic fashion-house companion: text and UI
+ * Headings use --serif-weight (a touch lighter than 400): large light serifs read as couture, not as a template.
+ */
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource-variable/jost/wght-italic.css';
 
 :root {
   /* ── Onyx (neutrals) ─────────────────────────────────── */
@@ -57,8 +63,9 @@
   --wa: #25d366;
 
   /* ── Type ────────────────────────────────────────────── */
-  --serif: 'Bodoni Moda Variable', 'Didot', 'Bodoni 72', 'Times New Roman', serif;
-  --sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Newsreader Variable', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --sans: 'Jost Variable', 'Futura', 'Avenir Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif-weight: 350;
   --fs-xs: 11px;
   --fs-sm: 13px;
   --fs-md: 15px;

@@ -54,7 +54,7 @@ export function LogoMark({ size = 32, letter = 'F', style, title }: { size?: num
         y="32.6"
         textAnchor="middle"
         fill={`url(#${id}l)`}
-        style={{ fontFamily: 'var(--serif, "Bodoni 72", Didot, serif)', fontStyle: 'italic', fontWeight: 500, fontSize: 23 }}
+        style={{ fontFamily: 'var(--serif, Georgia, serif)', fontStyle: 'italic', fontWeight: 500, fontSize: 23 }}
       >
         {letter.slice(0, 1).toUpperCase()}
       </text>

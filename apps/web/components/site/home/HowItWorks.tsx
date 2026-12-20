@@ -179,7 +179,7 @@ export default function HowItWorks() {
                   >
                     {s.n}
                   </span>
-                  <h3 className={`m-0 font-serif text-[clamp(28px,3vw,40px)] font-normal transition-colors duration-500 lg:mt-[-2px] ${active === i ? 'text-ink' : 'lg:text-muted'}`}>{s.t}</h3>
+                  <h3 className={`m-0 font-serif text-[clamp(28px,3vw,40px)] font-display transition-colors duration-500 lg:mt-[-2px] ${active === i ? 'text-ink' : 'lg:text-muted'}`}>{s.t}</h3>
                   <p className="m-0 max-w-md text-[15.5px] leading-relaxed text-muted">{s.d}</p>
                   <div className="mt-4 aspect-[4/3.4] overflow-hidden max-[519px]:aspect-[4/4.7] rounded-[28px] border border-line bg-[radial-gradient(70%_60%_at_50%_40%,rgba(212,178,122,0.12),transparent),#101013] lg:hidden">
                     <V />

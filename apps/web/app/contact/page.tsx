@@ -41,7 +41,7 @@ export default function Contact() {
                   <a href={c.href} {...(c.ext ? { target: '_blank', rel: 'noopener noreferrer' } : {})} className="group grid h-full gap-5 rounded-[28px] border border-line bg-surface p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift sm:p-9">
                     <IconBadge icon={c.icon} size="lg" />
                     <span className="grid gap-2">
-                      <b className="font-serif text-[30px] font-normal">{c.t}</b>
+                      <b className="font-serif text-[30px] font-display">{c.t}</b>
                       <span className="text-[15px] leading-relaxed text-muted">{c.d}</span>
                     </span>
                     <span className="inline-flex items-center gap-2 text-[15px] font-medium break-all text-gold">
@@ -53,7 +53,7 @@ export default function Contact() {
             </Stagger>
           ) : (
             <Reveal className="theme-dark grid max-w-2xl gap-5 rounded-[28px] bg-[#0e0e11] p-7 text-ink sm:p-9">
-              <b className="font-serif text-[28px] font-normal">Start free and see it for yourself.</b>
+              <b className="font-serif text-[28px] font-display">Start free and see it for yourself.</b>
               <span className="text-[15px] leading-relaxed text-muted">Your first five designs are free, with no card needed. The guides below answer the questions we are asked most.</span>
               <Link href="/register" className="btn gold lg w-fit">Create your free account <I.arrow width={16} /></Link>
             </Reveal>
@@ -71,7 +71,7 @@ export default function Contact() {
               <StaggerItem key={h.t}>
                 <Link href={h.href} className="group grid h-full content-start gap-3 rounded-[24px] border border-line bg-surface p-6 transition-shadow duration-500 hover:shadow-lift">
                   <IconBadge icon={h.icon} />
-                  <b className="font-serif text-[22px] font-normal">{h.t}</b>
+                  <b className="font-serif text-[22px] font-display">{h.t}</b>
                   <span className="text-[14px] leading-relaxed text-muted">{h.d}</span>
                   <I.arrow width={16} className="mt-2 text-gold transition-transform group-hover:translate-x-1" />
                 </Link>

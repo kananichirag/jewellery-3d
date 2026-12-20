@@ -58,7 +58,7 @@ export default function Security() {
                 <IconBadge icon={s.icon} size="lg" className="z-10" />
                 <span className="grid gap-1.5">
                   <span className="text-[11px] font-semibold tracking-[0.22em] text-gold uppercase">Step {i + 1}</span>
-                  <b className="font-serif text-[24px] leading-tight font-normal">{s.t}</b>
+                  <b className="font-serif text-[24px] leading-tight font-display">{s.t}</b>
                   <span className="text-[14.5px] leading-relaxed text-muted">{s.d}</span>
                 </span>
               </StaggerItem>
@@ -81,7 +81,7 @@ export default function Security() {
                   <span className="font-serif text-[48px] leading-none text-gold-grad">{i + 1}</span>
                   <span className={`rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.1em] uppercase ${i === 0 ? 'bg-ok/15 text-ok' : 'border border-line-strong text-muted'}`}>{l.status}</span>
                 </div>
-                <b className="font-serif text-[26px] font-normal">{l.t}</b>
+                <b className="font-serif text-[26px] font-display">{l.t}</b>
                 <span className="text-[14.5px] leading-relaxed text-muted">{l.d}</span>
               </StaggerItem>
             ))}
@@ -96,7 +96,7 @@ export default function Security() {
         <div className="wrap grid gap-6 lg:grid-cols-2">
           <Reveal className="grid content-start gap-6 rounded-[28px] border border-line bg-surface p-7 shadow-soft sm:p-10">
             <span className="eyebrow-line">Promises</span>
-            <h2 className="m-0 font-serif text-[clamp(30px,3.4vw,44px)] leading-tight font-normal">What we never do</h2>
+            <h2 className="m-0 font-serif text-[clamp(30px,3.4vw,44px)] leading-tight font-display">What we never do</h2>
             <ul className="m-0 grid list-none gap-4 p-0">
               {NEVER.map((n) => (
                 <li key={n} className="grid grid-cols-[auto_1fr] items-start gap-3 text-[15px] leading-relaxed">
@@ -109,7 +109,7 @@ export default function Security() {
           <Reveal delay={0.12} className="theme-dark relative grid content-start gap-6 overflow-hidden rounded-[28px] bg-[#0e0e11] p-7 text-ink sm:p-10">
             <img src="/gems/round-sm.webp" alt="" aria-hidden width={120} height={120} className="absolute top-6 right-6 w-20 animate-float motion-reduce:animate-none" />
             <span className="eyebrow-line">An honest note</span>
-            <h2 className="m-0 max-w-sm font-serif text-[clamp(30px,3.4vw,44px)] leading-tight font-normal">Traceable, not magic.</h2>
+            <h2 className="m-0 max-w-sm font-serif text-[clamp(30px,3.4vw,44px)] leading-tight font-display">Traceable, not magic.</h2>
             <p className="m-0 text-[15px] leading-relaxed text-muted">
               Anything shown on a screen can be screen-recorded, and no web viewer can change that. What we can do, and do, is keep your production file unreachable, send buyers only an encrypted viewer copy that is never offered as a download, and make any leaked copy traceable to the account it came from.
             </p>

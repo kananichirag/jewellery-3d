@@ -73,7 +73,7 @@ export function AuthShell({ mode, title, subtitle, children, footer }: { mode: '
             </div>
           ) : null}
           <div className="grid gap-1.5 text-center">
-            <h1 className="m-0 font-serif text-[clamp(28px,6vw,34px)] leading-tight font-normal">{title ?? (mode === 'register' ? 'Create your studio' : 'Welcome back')}</h1>
+            <h1 className="m-0 font-serif text-[clamp(28px,6vw,34px)] leading-tight font-display">{title ?? (mode === 'register' ? 'Create your studio' : 'Welcome back')}</h1>
             {subtitle ? <p className="m-0 text-[14px] text-muted">{subtitle}</p> : mode === 'login' ? <p className="m-0 text-[14px] text-muted">Log in to your designs, links and enquiries.</p> : null}
           </div>
           {children}

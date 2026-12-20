@@ -10,7 +10,7 @@ export function FooterWordmark({ text }: { text: string }) {
   return (
     <motion.p
       aria-hidden
-      className="m-0 flex select-none justify-center overflow-hidden pt-[0.12em] font-serif text-[clamp(52px,16.5vw,236px)] leading-[0.86] font-normal tracking-[0.06em]"
+      className="m-0 flex select-none justify-center overflow-hidden pt-[0.12em] font-serif text-[clamp(52px,16.5vw,236px)] leading-[0.86] font-display tracking-[0.06em]"
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, margin: '0px 0px -8% 0px' }}

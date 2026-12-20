@@ -75,7 +75,7 @@ export default function MaterialLab() {
         <div className="relative grid content-end gap-3 p-6 sm:p-8" aria-live="polite">
           <AnimatePresence mode="wait">
             <motion.div key={key} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.45, ease: EASE }} className="grid gap-3">
-              <h3 className="m-0 font-serif text-[clamp(32px,3.6vw,46px)] leading-none font-normal">{kind === 'metal' ? m.label : s.label}</h3>
+              <h3 className="m-0 font-serif text-[clamp(32px,3.6vw,46px)] leading-none font-display">{kind === 'metal' ? m.label : s.label}</h3>
               <p className="m-0 max-w-md text-[15px] leading-relaxed text-ink-2">{kind === 'metal' ? METAL_NOTES[m.id] : STONE_NOTES[s.id]}</p>
               <dl className="m-0 mt-2 grid grid-cols-3 gap-4 border-t border-white/10 pt-4">
                 <div className="grid gap-1">

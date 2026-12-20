@@ -28,7 +28,7 @@ export function SectionHead({
       <WordReveal
         as={as}
         parts={title}
-        className={`m-0 font-serif font-normal leading-[1.05] tracking-[-0.02em] ${as === 'h1' ? 'text-[clamp(38px,5.8vw,80px)]' : 'text-[clamp(32px,4.2vw,56px)]'}`}
+        className={`m-0 font-serif font-display leading-[1.05] tracking-[-0.02em] ${as === 'h1' ? 'text-[clamp(38px,5.8vw,80px)]' : 'text-[clamp(32px,4.2vw,56px)]'}`}
       />
       {lede && (
         <Reveal delay={0.15} y={14}>

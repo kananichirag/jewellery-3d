@@ -127,7 +127,7 @@ export default function Solutions() {
             {STEPS.map((s) => (
               <StaggerItem key={s.n} className="grid content-start gap-3 rounded-[24px] border border-line bg-surface p-7">
                 <span className="font-serif text-[40px] leading-none text-gold-grad">{s.n}</span>
-                <b className="font-serif text-[24px] font-normal">{s.t}</b>
+                <b className="font-serif text-[24px] font-display">{s.t}</b>
                 <span className="text-[14.5px] leading-relaxed text-muted">{s.d}</span>
               </StaggerItem>
             ))}

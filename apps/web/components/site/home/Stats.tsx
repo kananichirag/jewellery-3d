@@ -32,7 +32,7 @@ const METAL_IDS = METALS.map((m) => m.id);
 const STONE_IDS = STONES.map((s) => s.id);
 const FILE_TYPES = ['GLB', 'GLTF', 'STL', 'OBJ', '3DM'];
 
-const num = 'm-0 font-serif leading-none font-normal tracking-[-0.03em] [font-variant-numeric:proportional-nums_lining-nums]';
+const num = 'm-0 font-serif leading-none font-display tracking-[-0.03em] [font-variant-numeric:proportional-nums_lining-nums]';
 const card = 'relative grid overflow-hidden rounded-[28px] border border-line bg-surface p-6 shadow-soft sm:p-7';
 
 /** Round material photo tile (public/materials), overlapping its neighbour. */

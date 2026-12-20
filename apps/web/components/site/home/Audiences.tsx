@@ -59,7 +59,7 @@ export default function Audiences() {
                 <img src="/gems/round-sm.webp" alt="" aria-hidden width={80} height={80} className="absolute right-4 bottom-4 w-16 animate-float drop-shadow-xl motion-reduce:animate-none sm:w-20" />
               </div>
               <div className="order-1 grid gap-6 lg:order-2">
-                <h3 className="m-0 font-serif text-[clamp(30px,3.4vw,44px)] leading-[1.05] font-normal">{a.title}</h3>
+                <h3 className="m-0 font-serif text-[clamp(30px,3.4vw,44px)] leading-[1.05] font-display">{a.title}</h3>
                 <p className="m-0 text-[15.5px] leading-relaxed text-muted">{a.lede}</p>
                 <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
                   {a.points.map((p) => (

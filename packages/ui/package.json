@@ -12,8 +12,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@fontsource-variable/bodoni-moda": "^5.3.1",
-    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
     "@j3d/shared": "workspace:*"
   },
   "peerDependencies": {

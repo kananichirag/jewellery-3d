@@ -90,12 +90,13 @@
   background-clip: text;
   color: transparent;
 }
+/* Headline accent (the italic words in section titles): solid champagne, deeper on ivory via --gold. */
 @utility text-fire {
-  background: var(--fire);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--gold);
+}
+/* Display weight for serif headings (Newsreader is set a touch lighter than 400). */
+@utility font-display {
+  font-weight: var(--serif-weight, 400);
 }
 @utility bg-gold-grad { background: var(--gold-grad); }
 @utility bg-fire { background: var(--fire); }

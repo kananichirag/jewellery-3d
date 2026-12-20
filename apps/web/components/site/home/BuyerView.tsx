@@ -39,7 +39,7 @@ export default function BuyerView() {
               return (
                 <StaggerItem as="li" key={p.t} className="grid gap-3 rounded-[22px] border border-line bg-surface p-5 transition-shadow duration-500 hover:shadow-lift">
                   <IconBadge icon={Ico} />
-                  <b className="font-serif text-[21px] font-normal">{p.t}</b>
+                  <b className="font-serif text-[21px] font-display">{p.t}</b>
                   <span className="text-[14px] leading-relaxed text-muted">{p.d}</span>
                 </StaggerItem>
               );
