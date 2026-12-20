@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { DEFAULT_PLANS } from '@j3d/shared';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { I } from '@/components/Icons';
+import { PasswordInput } from '@/components/PasswordInput';
 import { useMe } from '@/components/MeContext';
 import { api } from '@/lib/api';
 import { SUPPORT_EMAIL } from '@/lib/config';
@@ -194,7 +195,7 @@ export default function Settings() {
                   : 'Removes you from this business and deletes your account.'}
               </p>
               <label>Type DELETE to confirm<input value={del.confirm} onChange={(e) => setDel({ ...del, confirm: e.target.value })} /></label>
-              {me.user.hasPassword && <label>Password<input type="password" value={del.password} onChange={(e) => setDel({ ...del, password: e.target.value })} /></label>}
+              {me.user.hasPassword && <label>Password<PasswordInput autoComplete="current-password" value={del.password} onChange={(e) => setDel({ ...del, password: e.target.value })} /></label>}
               <div className="row"><button className="btn danger" disabled={del.confirm !== 'DELETE'}><I.trash width={16} /> Delete my account</button>{err && <span className="error">{err}</span>}</div>
             </form>
           )}

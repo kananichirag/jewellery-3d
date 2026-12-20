@@ -15,6 +15,9 @@ export async function api<T = unknown>(path: string, init: RequestInit & { json?
     ...rest,
     headers: { ...(json !== undefined ? { 'Content-Type': 'application/json' } : {}), ...headers },
     body: json !== undefined ? JSON.stringify(json) : rest.body,
+  }).catch(() => {
+    // fetch only rejects when the API can't be reached at all (offline, server down, wrong API address, CORS)
+    throw new ApiError(0, "Can't reach the server right now. Check your connection and try again.");
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));

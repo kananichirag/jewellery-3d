@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Logo } from '@j3d/ui';
 import { BRAND } from '@/lib/config';
 import FloatingGems from '@/components/site/FloatingGems';
+import { PasswordInput } from '@/components/PasswordInput';
 
 const DiamondHero = dynamic(() => import('@/components/DiamondHero'), { ssr: false });
 
@@ -89,7 +90,7 @@ export function Field({ icon, label, ...input }: { icon: React.ReactNode; label:
   return (
     <label className="field">
       <span className="field-ico">{icon}</span>
-      <input aria-label={label} placeholder={label} {...input} />
+      {input.type === 'password' ? <PasswordInput aria-label={label} placeholder={label} {...input} /> : <input aria-label={label} placeholder={label} {...input} />}
     </label>
   );
 }
