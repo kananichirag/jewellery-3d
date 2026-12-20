@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { AuditLog, Business, Design, Enquiry, FileRec, Session, ShareLink, User, ViewEvent, loadFile } from '@j3d/server-core';
 import { DEFAULT_PLANS } from '@j3d/shared';
 import { audit } from '../lib/audit';
-import { requireAdmin, requireAuth } from '../lib/auth';
+import { createSession, destroySession, requireAdmin, requireAuth } from '../lib/auth';
 import { processQueue } from '../lib/queue';
 
 const TZ = 'Asia/Kolkata';
@@ -42,6 +42,8 @@ async function viewsByBusiness(businessIds?: mongoose.Types.ObjectId[]) {
   }
   return out;
 }
+
+const AUDIT_AREAS = ['account', 'admin', 'business', 'design', 'upload'] as const;
 
 export default async function adminRoutes(app: FastifyInstance) {
   app.addHook('preHandler', requireAuth);
@@ -184,9 +186,14 @@ export default async function adminRoutes(app: FastifyInstance) {
 
   // ── Users ──────────────────────────────────────────────────────
   app.get('/admin/users', async (req) => {
-    const q = page.parse(req.query);
+    const q = page.extend({ role: z.enum(['admin', 'user']).optional(), signin: z.enum(['password', 'google', 'code']).optional() }).parse(req.query);
     const filter: Record<string, unknown> = { deletedAt: null };
     if (q.q) filter.$or = [{ email: { $regex: esc(q.q), $options: 'i' } }, { name: { $regex: esc(q.q), $options: 'i' } }];
+    if (q.role) filter.role = q.role === 'admin' ? 'admin' : { $ne: 'admin' };
+    // sign-in method: has a password / linked Google / neither (email code only)
+    if (q.signin === 'password') filter.passwordHash = { $exists: true, $nin: [null, ''] };
+    if (q.signin === 'google') filter.googleId = { $exists: true, $nin: [null, ''] };
+    if (q.signin === 'code') filter.$and = [{ passwordHash: { $in: [null, ''] } }, { googleId: { $in: [null, ''] } }];
     const [total, rows] = await Promise.all([
       User.countDocuments(filter),
       User.find(filter).sort({ createdAt: -1 }).skip((q.page - 1) * PAGE).limit(PAGE).lean(),
@@ -194,7 +201,8 @@ export default async function adminRoutes(app: FastifyInstance) {
     const ids = rows.map((r) => r._id);
     const [biz, last] = await Promise.all([
       Business.find({ 'members.userId': { $in: ids } }, { name: 1, members: 1 }).lean(),
-      Session.aggregate<{ _id: mongoose.Types.ObjectId; at: Date }>([{ $match: { userId: { $in: ids } } }, { $group: { _id: '$userId', at: { $max: '$createdAt' } } }]),
+      // "Log in as" sessions are the admin's, not the user's: they don't count as the user's last login
+      Session.aggregate<{ _id: mongoose.Types.ObjectId; at: Date }>([{ $match: { userId: { $in: ids }, impersonatorId: null } }, { $group: { _id: '$userId', at: { $max: '$createdAt' } } }]),
     ]);
     return {
       total,
@@ -228,6 +236,26 @@ export default async function adminRoutes(app: FastifyInstance) {
     }
     if (body.signOut) await Session.deleteMany({ userId: u._id });
     audit(req, 'admin.user.update', String(u._id), body);
+    return { ok: true };
+  });
+
+  /**
+   * Support access, "Log in as": swaps the admin's session for a short session as this user, so the admin sees their
+   * dashboard exactly as they do. Passwords are never revealed (they are one-way hashes). Audited; the user's own
+   * sessions are untouched; another admin can't be impersonated. POST /auth/impersonate/stop switches back.
+   */
+  app.post('/admin/users/:id/impersonate', async (req, reply) => {
+    const { id } = z.object({ id: oid }).parse(req.params);
+    const admin = req.auth!.user;
+    if (req.auth!.impersonator) return reply.code(400).send({ error: 'Go back to your admin account first' });
+    if (String(admin._id) === id) return reply.code(400).send({ error: 'This is your own account' });
+    const u = await User.findById(id);
+    if (!u || u.deletedAt) return reply.code(404).send({ error: 'Not found' });
+    if (u.role === 'admin') return reply.code(400).send({ error: 'You cannot log in as another admin' });
+    if (!(await Business.exists({ 'members.userId': u._id }))) return reply.code(400).send({ error: 'This user has no business yet' });
+    audit(req, 'admin.impersonate.start', String(u._id), { email: u.email });
+    await destroySession(req, reply);
+    await createSession(req, reply, u._id, { impersonatorId: admin._id });
     return { ok: true };
   });
 
@@ -282,9 +310,13 @@ export default async function adminRoutes(app: FastifyInstance) {
 
   // ── Audit log ──────────────────────────────────────────────────
   app.get('/admin/audit', async (req) => {
-    const q = page.parse(req.query);
+    // area = the action's prefix (account.*, admin.*, business.*, design.*, upload.*)
+    const q = page.extend({ area: z.enum(AUDIT_AREAS).optional() }).parse(req.query);
     const filter: Record<string, unknown> = {};
-    if (q.q) filter.action = { $regex: esc(q.q), $options: 'i' };
+    const parts: Record<string, unknown>[] = [];
+    if (q.q) parts.push({ action: { $regex: esc(q.q), $options: 'i' } });
+    if (q.area) parts.push({ action: { $regex: `^${q.area}\\.` } });
+    if (parts.length) filter.$and = parts;
     const [total, rows] = await Promise.all([
       AuditLog.countDocuments(filter),
       AuditLog.find(filter).sort({ createdAt: -1 }).skip((q.page - 1) * 50).limit(50).lean(),

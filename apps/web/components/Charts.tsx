@@ -15,7 +15,8 @@ const niceMax = (v: number) => {
 };
 const shortDate = (d: string) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 
-/** Smooth multi-line chart with a soft gold area under the first series and a hover read-out. */
+/** Series colours may be CSS variables (e.g. `var(--chart-1)`): they are applied through `style`, so they follow the theme.
+ * Smooth multi-line chart with a soft gold area under the first series and a hover read-out. */
 export function LineChart({ dates, series, height = 240 }: { dates: string[]; series: Series[]; height?: number }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const [hover, setHover] = useState<number | null>(null);
@@ -50,8 +51,8 @@ export function LineChart({ dates, series, height = 240 }: { dates: string[]; se
     >
       <defs>
         <linearGradient id={`a${uid}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={series[0]?.color} stopOpacity=".28" />
-          <stop offset="1" stopColor={series[0]?.color} stopOpacity="0" />
+          <stop offset="0" style={{ stopColor: series[0]?.color }} stopOpacity=".28" />
+          <stop offset="1" style={{ stopColor: series[0]?.color }} stopOpacity="0" />
         </linearGradient>
       </defs>
       <g className="chart-grid">
@@ -69,19 +70,19 @@ export function LineChart({ dates, series, height = 240 }: { dates: string[]; se
       )}
       {series[0] && <path d={`${path(series[0].values)} L${x(n - 1)},${y(0)} L${x(0)},${y(0)} Z`} fill={`url(#a${uid})`} />}
       {series.map((s) => (
-        <path key={s.label} d={path(s.values)} fill="none" stroke={s.color} strokeWidth="2" strokeLinecap="round" />
+        <path key={s.label} d={path(s.values)} fill="none" style={{ stroke: s.color }} strokeWidth="2" strokeLinecap="round" />
       ))}
       {hover !== null && (
         <g>
-          <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke="rgba(255,255,255,.18)" strokeDasharray="3 3" />
-          {series.map((s) => <circle key={s.label} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r="4" fill="#0c0c0e" stroke={s.color} strokeWidth="2" />)}
+          <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} style={{ stroke: 'var(--line-strong)' }} strokeDasharray="3 3" />
+          {series.map((s) => <circle key={s.label} cx={x(hover)} cy={y(s.values[hover] ?? 0)} r="4" style={{ fill: 'var(--bg)', stroke: s.color }} strokeWidth="2" />)}
           <g transform={`translate(${Math.min(x(hover) + 10, W - 150)},${T + 4})`}>
-            <rect width="140" height={22 + series.length * 18} rx="8" fill="#1a1a1e" stroke="rgba(255,255,255,.14)" />
-            <text x="10" y="16" style={{ fill: '#f4efe6' }}>{shortDate(dates[hover]!)}</text>
+            <rect width="140" height={22 + series.length * 18} rx="8" style={{ fill: 'var(--tip-bg)', stroke: 'var(--line-strong)' }} />
+            <text x="10" y="16" style={{ fill: 'var(--ink)' }}>{shortDate(dates[hover]!)}</text>
             {series.map((s, k) => (
               <text key={s.label} x="10" y={34 + k * 18}>
                 <tspan style={{ fill: s.color }}>● </tspan>
-                {s.label}: <tspan style={{ fill: '#f4efe6' }}>{s.values[hover]}</tspan>
+                {s.label}: <tspan style={{ fill: 'var(--ink)' }}>{s.values[hover]}</tspan>
               </text>
             ))}
           </g>

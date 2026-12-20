@@ -51,6 +51,7 @@ p { line-height: 1.65; text-wrap: pretty; }
 .reveal.d3 { animation-delay: 0.24s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 @keyframes pulse { 50% { opacity: 0.25; } }
+@keyframes fade-in { from { opacity: 0; } }
 @keyframes shimmer { to { background-position: 200% 0; } }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { confirmDialog } from '@/components/ConfirmDialog';
+import { Segmented } from '@/components/Segmented';
 import { I } from '@/components/Icons';
 import { api, compact } from '@/lib/api';
 import { Pager, fmtDate, usePaged } from '@/lib/admin';
@@ -37,9 +38,7 @@ export default function Designs() {
     <>
       <div className="ph"><div><span className="eyebrow">Platform</span><h1>Designs</h1></div></div>
       <div className="filters">
-        <div className="seg-tabs">
-          {STATUSES.map((s) => <button key={s} className={status === s ? 'on' : ''} onClick={() => setStatus(s)}>{LABEL[s]}</button>)}
-        </div>
+        <Segmented label="Filter by status" value={status} onChange={setStatus} options={STATUSES.map((s) => ({ value: s, label: LABEL[s] }))} />
         <div className="search"><input type="search" placeholder="Search titles" value={q} onChange={(e) => setQ(e.target.value)} /></div>
         {msg && <span className="small muted">{msg}</span>}
       </div>

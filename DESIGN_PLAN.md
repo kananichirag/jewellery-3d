@@ -60,3 +60,32 @@
 - Keyboard and focus support.
 - Reduced motion respected.
 - Copy stays truthful: no invented customers, logos or numbers.
+
+## App dashboards v2 (jeweller studio + admin console)
+
+**Goal:** calm, professional working tools that still feel like the brand. Less display chrome, more clarity.
+
+**Audit of v1:** empty desktop top bar (only the avatar); flat sidebar with Help mixed into navigation; poster-sized
+serif titles, gold glows and gradients on every card; dark only, with ~40 hard-coded dark colours; tabs and the active
+menu item snap instead of moving; the phone burger hides navigation; a new jeweller gets no guidance on what to do next.
+
+**1. Theme engine (light + dark + system).** Light reuses the ivory "Maison" tokens, dark the onyx "Vitrine" tokens.
+An inline script sets `<html data-app-theme>` before first paint (no flash, no hydration mismatch). Preference
+(`system` by default) lives in localStorage. The switch plays a circular reveal from the toggle (View Transitions API;
+instant with reduced motion). New tokens (`--hover`, `--glass`, `--pop`, `--field`, `--side-bg`, `--grid-line`) replace
+the hard-coded colours. An `--accent` family is champagne in the studio and ice-blue in the admin console.
+
+**2. Shell.** Grouped sidebar (Workspace / Insights / Account, or Platform for admins) with an active pill that glides
+between items. Top bar: breadcrumb, theme toggle, the main action (Upload) and an animated account menu with an
+Appearance switch. Phones: the jeweller gets a native-style bottom tab bar with a central Upload button; the admin
+keeps the slide-in drawer.
+
+**3. Components.** Quieter cards and KPIs (label, number that counts up, icon chip), one radius and spacing scale,
+a shared `Segmented` control with a sliding pill, buttons that press down, the same tables and dialogs in both themes.
+
+**4. Pages.** Dashboard home: a short greeting, plus a "Getting started" checklist until the jeweller has uploaded,
+published, added a WhatsApp number and had a first view. Calmer page headers everywhere. Studio editor and admin
+pages follow the theme.
+
+**5. Motion rules.** 0.35–0.55 s, ease `cubic-bezier(.22,1,.36,1)`, transform and opacity only, nothing blocks input,
+everything respects reduced motion.

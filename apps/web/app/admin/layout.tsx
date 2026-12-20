@@ -6,12 +6,12 @@ import { AppShell, type NavItem } from '@/components/AppShell';
 import { MeProvider, useMe } from '@/components/MeContext';
 
 const NAV: NavItem[] = [
-  { href: '/admin', label: 'Overview', icon: 'grid', exact: true },
+  { href: '/admin', label: 'Overview', icon: 'grid', exact: true, group: 'Platform' },
   { href: '/admin/businesses', label: 'Businesses', icon: 'store' },
   { href: '/admin/users', label: 'Users', icon: 'users' },
   { href: '/admin/designs', label: 'Designs', icon: 'gem' },
   { href: '/admin/audit', label: 'Audit log', icon: 'list' },
-  { href: '/dashboard', label: 'Back to my studio', icon: 'back' },
+  { href: '/dashboard', label: 'My studio', icon: 'back', group: 'Switch' },
 ];
 
 function Gate({ children }: { children: React.ReactNode }) {
@@ -27,7 +27,7 @@ function Gate({ children }: { children: React.ReactNode }) {
         </div>
       </div>
     );
-  return <AppShell nav={NAV} badge="Admin">{children}</AppShell>;
+  return <AppShell nav={NAV} badge="Admin" variant="admin">{children}</AppShell>;
 }
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {

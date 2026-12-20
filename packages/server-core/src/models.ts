@@ -164,6 +164,8 @@ const sessionSchema = new Schema(
     _id: { type: String, required: true }, // sha256 of the session token
     userId: { type: Schema.Types.ObjectId, required: true, index: true },
     expiresAt: { type: Date, required: true },
+    // Set when a platform admin opened this session with "Log in as" (support access); null for normal logins
+    impersonatorId: { type: Schema.Types.ObjectId, default: null },
     userAgent: String,
     ip: String,
   },

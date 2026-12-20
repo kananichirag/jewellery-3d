@@ -1,11 +1,49 @@
 /*
  * Colour schemes ("Maison & Vitrine").
- *   :root (theme.css)  dark onyx: the app, studio and admin (a jeweller's display case)
- *   .theme-light       "Maison": ivory pages for marketing, auth and legal
- *   .theme-dark        "Vitrine": a dark island inside a light page, wherever stones must sparkle
- * Both scopes re-declare the same variables, so legacy classes and Tailwind utilities follow automatically.
+ *   :root (theme.css)              dark onyx: the default for the app, studio and admin
+ *   [data-app-theme='light']       the app in light mode (set on <html> by components/theme.ts, before paint)
+ *   .theme-light                   "Maison": ivory pages for marketing, auth and legal
+ *   .theme-dark                    "Vitrine": a dark island inside a light page, wherever stones must sparkle
+ * Every scope re-declares the same variables, so legacy classes and Tailwind utilities follow automatically.
  */
-.theme-light {
+
+/* App surface tokens (dark defaults). They replace hard-coded colours in the app, studio and admin. */
+:root, .theme-dark {
+  --hover: rgba(255, 255, 255, 0.045);
+  --hover-2: rgba(255, 255, 255, 0.08);
+  --glass: rgba(12, 12, 14, 0.78);
+  --pop: #161619;
+  --pop-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  --scrim: rgba(0, 0, 0, 0.55);
+  --field: #0a0a0b;
+  --side-bg: #0e0e11;
+  --grid-line: rgba(255, 255, 255, 0.06);
+  --card-shadow: none;
+  --tip-bg: #1a1a1e;
+  /* chart series */
+  --chart-1: #d4b27a;
+  --chart-2: #7fcf9a;
+  --chart-3: #8fb3ff;
+}
+
+.theme-light, :root[data-app-theme='light'] {
+  --hover: rgba(40, 30, 14, 0.045);
+  --hover-2: rgba(40, 30, 14, 0.08);
+  --glass: rgba(250, 248, 244, 0.84);
+  --pop: #ffffff;
+  --pop-shadow: 0 24px 60px -24px rgba(70, 48, 12, 0.35), 0 0 0 1px rgba(40, 30, 14, 0.04);
+  --scrim: rgba(22, 18, 12, 0.32);
+  --field: #ffffff;
+  --side-bg: #f3efe8;
+  --grid-line: rgba(40, 30, 14, 0.08);
+  --card-shadow: 0 1px 2px rgba(40, 30, 14, 0.04), 0 8px 24px -16px rgba(70, 48, 12, 0.18);
+  --tip-bg: #ffffff;
+  --chart-1: #a8803f;
+  --chart-2: #2f9a5c;
+  --chart-3: #4a73c9;
+}
+
+.theme-light, :root[data-app-theme='light'] {
   --onyx: #ffffff;
   --bg: #f8f5ef;
   --bg-raised: #fbf9f5;
@@ -87,16 +125,19 @@
 }
 
 /* Legacy components with hard-coded dark values, adjusted for ivory pages */
-.theme-light ::selection { background: rgba(148, 112, 47, 0.22); }
-.theme-light .card { background: var(--surface); box-shadow: var(--shadow-1); }
-.theme-light .icon-btn:hover { background: rgba(40, 30, 14, 0.06); }
-.theme-light .btn { background: var(--surface); }
-.theme-light .btn.ghost { background: transparent; }
-.theme-light .btn.gold { background: var(--gold-grad); background-size: 160% 160%; color: var(--gold-ink); box-shadow: 0 12px 28px -14px rgba(148, 112, 47, 0.75); }
-.theme-light .btn:hover { border-color: var(--gold-a50); }
-.theme-light .btn.dark { background: #16120c; color: #f8f5ef; border-color: #16120c; }
-.theme-light .btn.dark:hover { background: #2a2219; }
-.theme-light input:focus, .theme-light select:focus, .theme-light textarea:focus { box-shadow: 0 0 0 3px var(--gold-a15); }
+:is(.theme-light, [data-app-theme='light']) ::selection { background: rgba(148, 112, 47, 0.22); }
+:is(.theme-light, [data-app-theme='light']) .card { background: var(--surface); box-shadow: var(--shadow-1); }
+:is(.theme-light, [data-app-theme='light']) .icon-btn:hover { background: rgba(40, 30, 14, 0.06); }
+:is(.theme-light, [data-app-theme='light']) .btn { background: var(--surface); }
+:is(.theme-light, [data-app-theme='light']) .btn.ghost { background: transparent; }
+:is(.theme-light, [data-app-theme='light']) .btn.gold { background: var(--gold-grad); background-size: 160% 160%; color: var(--gold-ink); box-shadow: 0 12px 28px -14px rgba(148, 112, 47, 0.75); }
+:is(.theme-light, [data-app-theme='light']) .btn:hover { border-color: var(--gold-a50); }
+:is(.theme-light, [data-app-theme='light']) .btn.dark { background: #16120c; color: #f8f5ef; border-color: #16120c; }
+:is(.theme-light, [data-app-theme='light']) .btn.dark:hover { background: #2a2219; }
+:is(.theme-light, [data-app-theme='light']) :is(input, select, textarea):focus { box-shadow: 0 0 0 3px var(--gold-a15); }
 @media (pointer: fine) {
-  .theme-light * { scrollbar-color: var(--surface-3) transparent; }
+  :is(.theme-light, [data-app-theme='light']) * { scrollbar-color: var(--surface-3) transparent; }
 }
+
+/* Theme switch: the new theme grows as a circle from the toggle (components/theme.ts drives the clip-path). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }

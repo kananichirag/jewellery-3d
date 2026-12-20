@@ -15,8 +15,8 @@ interface Overview {
 }
 
 const SERIES = [
-  { label: 'Viewer sessions', color: '#d4b27a' },
-  { label: 'Sign-ups', color: '#8fb3ff' },
+  { label: 'Viewer sessions', color: 'var(--chart-1)' },
+  { label: 'Sign-ups', color: 'var(--chart-3)' },
 ];
 
 export default function AdminOverview() {

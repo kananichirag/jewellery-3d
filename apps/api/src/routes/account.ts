@@ -9,7 +9,7 @@ export default async function accountRoutes(app: FastifyInstance) {
   app.addHook('preHandler', requireAuth);
 
   app.get('/me', async (req) => {
-    const { user, business, role } = req.auth!;
+    const { user, business, role, impersonator } = req.auth!;
     const plan = await getPlan(business.planCode);
     const designCount = await Design.countDocuments({ businessId: business._id });
     return {
@@ -26,6 +26,8 @@ export default async function accountRoutes(app: FastifyInstance) {
       },
       plan: { code: plan.code, name: plan.name, maxDesigns: plan.maxDesigns, maxUploadMb: plan.maxUploadMb, features: plan.features },
       usage: { designs: designCount },
+      // Set while a platform admin is viewing this account with "Log in as"
+      impersonatedBy: impersonator ? { email: impersonator.email, name: impersonator.name } : null,
     };
   });
 
@@ -77,6 +79,7 @@ export default async function accountRoutes(app: FastifyInstance) {
    */
   app.delete('/me', async (req, reply) => {
     const { user, business, role } = req.auth!;
+    if (req.auth!.impersonator) return reply.code(403).send({ error: 'Not available while viewing as this user' });
     const body = z.object({ confirm: z.literal('DELETE'), password: z.string().optional() }).parse(req.body);
     if (user.passwordHash && !(await verifyPassword(user.passwordHash, body.password ?? ''))) {
       return reply.code(401).send({ error: 'Wrong password' });

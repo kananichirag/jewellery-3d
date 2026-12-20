@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { DEFAULT_PLANS } from '@j3d/shared';
 import { confirmDialog } from '@/components/ConfirmDialog';
 import { I } from '@/components/Icons';
+import { Select, type SelectOption } from '@/components/Select';
 import { api, compact } from '@/lib/api';
 import { Pager, fmtDate, usePaged } from '@/lib/admin';
 import { API } from '@/lib/config';
@@ -13,6 +14,15 @@ interface Detail {
   members: { id: string; email: string; name: string; role: string }[];
   designs: { id: string; title: string; status: string; createdAt: string; hasThumbnail: boolean }[];
 }
+
+const planHint = (p: (typeof DEFAULT_PLANS)[number]) => `${p.maxDesigns === null ? 'Unlimited' : `Up to ${p.maxDesigns}`} designs · ${p.maxUploadMb} MB uploads`;
+const PLAN_FILTER: SelectOption[] = [{ value: '', label: 'All plans' }, ...DEFAULT_PLANS.map((p) => ({ value: p.code, label: p.name }))];
+const PLAN_PICK: SelectOption[] = DEFAULT_PLANS.map((p) => ({ value: p.code, label: p.name, hint: planHint(p) }));
+const STATUS_FILTER: SelectOption[] = [
+  { value: '', label: 'Any status' },
+  { value: 'active', label: 'Active', dot: 'var(--ok)' },
+  { value: 'suspended', label: 'Suspended', dot: 'var(--err)' },
+];
 
 export default function Businesses() {
   const [q, setQ] = useState('');
@@ -49,15 +59,8 @@ export default function Businesses() {
       <div className="ph"><div><span className="eyebrow">Platform</span><h1>Businesses</h1></div></div>
       <div className="filters">
         <div className="search"><input type="search" placeholder="Search by business name" value={q} onChange={(e) => setQ(e.target.value)} /></div>
-        <select value={plan} onChange={(e) => setPlan(e.target.value)}>
-          <option value="">All plans</option>
-          {DEFAULT_PLANS.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
-        </select>
-        <select value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">Any status</option>
-          <option value="active">Active</option>
-          <option value="suspended">Suspended</option>
-        </select>
+        <Select variant="pill" label="Filter by plan" icon={<I.card />} value={plan} onChange={setPlan} options={PLAN_FILTER} minWidth={220} />
+        <Select variant="pill" label="Filter by status" value={status} onChange={setStatus} options={STATUS_FILTER} />
       </div>
       {err && <p className="error">{err}</p>}
 
@@ -97,11 +100,10 @@ export default function Businesses() {
                   <span>WhatsApp set</span><b>{detail.hasWhatsapp ? 'Yes' : 'No'}</b>
                   <span>Website</span><b>{detail.website ? <a className="linkish" href={detail.website} target="_blank" rel="noreferrer">{detail.website.replace(/^https?:\/\//, '')}</a> : '—'}</b>
                 </div>
-                <label>Plan
-                  <select value={detail.plan} onChange={(e) => patch({ plan: e.target.value })}>
-                    {DEFAULT_PLANS.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}
-                  </select>
-                </label>
+                <div className="form-row">
+                  <span className="form-label">Plan</span>
+                  <Select label="Plan" value={detail.plan} onChange={(v) => patch({ plan: v })} options={PLAN_PICK} icon={<I.card />} />
+                </div>
                 <div>
                   <h4 className="mini-h">Members</h4>
                   {detail.members.map((m) => (

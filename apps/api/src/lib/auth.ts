@@ -6,6 +6,8 @@ import { Business, Session, User, env, isProd } from '@j3d/server-core';
 
 export const SESSION_COOKIE = 'sid';
 const SESSION_DAYS = 30;
+/** "Log in as" support sessions are short: an admin looks, fixes, and goes back. */
+export const IMPERSONATION_HOURS = 2;
 
 type UserH = ReturnType<(typeof User)['hydrate']>;
 type BusinessH = ReturnType<(typeof Business)['hydrate']>;
@@ -14,6 +16,8 @@ export interface AuthCtx {
   business: BusinessH;
   role: 'owner' | 'admin' | 'staff';
   via: 'cookie' | 'bearer';
+  /** The platform admin behind a "Log in as" session (support access), if any. */
+  impersonator?: UserH;
 }
 declare module 'fastify' {
   interface FastifyRequest {
@@ -29,10 +33,11 @@ export const verifyPassword = (hash: string | null | undefined, pw: string) =>
 
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 
-export async function createSession(req: FastifyRequest, reply: FastifyReply, userId: Types.ObjectId) {
+export async function createSession(req: FastifyRequest, reply: FastifyReply, userId: Types.ObjectId, opts: { impersonatorId?: Types.ObjectId } = {}) {
   const token = randomBytes(32).toString('base64url');
-  const expiresAt = new Date(Date.now() + SESSION_DAYS * 86400_000);
-  await Session.create({ _id: sha256(token), userId, expiresAt, userAgent: req.headers['user-agent']?.slice(0, 200), ip: req.ip });
+  const ttl = opts.impersonatorId ? IMPERSONATION_HOURS * 3600_000 : SESSION_DAYS * 86400_000;
+  const expiresAt = new Date(Date.now() + ttl);
+  await Session.create({ _id: sha256(token), userId, expiresAt, impersonatorId: opts.impersonatorId ?? null, userAgent: req.headers['user-agent']?.slice(0, 200), ip: req.ip });
   reply.setCookie(SESSION_COOKIE, token, {
     httpOnly: true,
     secure: isProd,
@@ -79,6 +84,15 @@ export async function requireAuth(req: FastifyRequest, reply: FastifyReply) {
   if (!business) return reply.code(403).send({ error: 'No business on this account' });
   const role = (business.members.find((m) => String(m.userId) === String(user._id))?.role ?? 'staff') as AuthCtx['role'];
   req.auth = { user, business, role, via: t.via };
+  // "Log in as" session: only valid while the admin behind it still exists and is still an admin
+  if (session.impersonatorId) {
+    const admin = await User.findById(session.impersonatorId);
+    if (!admin || admin.deletedAt || admin.role !== 'admin') {
+      await Session.deleteOne({ _id: session._id });
+      return reply.code(401).send({ error: 'Session expired' });
+    }
+    req.auth.impersonator = admin;
+  }
   // Suspended by a platform admin: read-only (they can still look, log out or delete the account)
   if (business.suspended && UNSAFE.has(req.method) && !req.url.startsWith('/me') && user.role !== 'admin') {
     return reply.code(403).send({ error: 'This account is suspended. Please contact support.' });

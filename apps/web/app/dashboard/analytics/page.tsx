@@ -3,14 +3,15 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { LogoMark } from '@j3d/ui';
 import { Bars, LineChart, Legend } from '@/components/Charts';
+import { Segmented } from '@/components/Segmented';
 import { I } from '@/components/Icons';
 import { api, compact } from '@/lib/api';
 import { pct, type Analytics } from '@/lib/analytics';
 import { API, BRAND } from '@/lib/config';
 
 const SERIES = [
-  { label: 'Views', color: '#d4b27a' },
-  { label: 'WhatsApp enquiries', color: '#7fcf9a' },
+  { label: 'Views', color: 'var(--chart-1)' },
+  { label: 'WhatsApp enquiries', color: 'var(--chart-2)' },
 ];
 const DEVICE: Record<string, string> = { mobile: 'Phone', desktop: 'Computer', tablet: 'Tablet', unknown: 'Other' };
 
@@ -36,11 +37,12 @@ export default function AnalyticsPage() {
           <p>How buyers interact with your 360° links.</p>
         </div>
         <span className="spacer" />
-        <div className="seg-tabs">
-          {[7, 30, 90].map((d) => (
-            <button key={d} className={days === d ? 'on' : ''} onClick={() => setDays(d)}>{d} days</button>
-          ))}
-        </div>
+        <Segmented
+          label="Date range"
+          value={String(days)}
+          onChange={(v) => setDays(Number(v))}
+          options={['7', '30', '90'].map((d) => ({ value: d, label: `${d} days` }))}
+        />
       </div>
       {err && <p className="error">{err}</p>}
 

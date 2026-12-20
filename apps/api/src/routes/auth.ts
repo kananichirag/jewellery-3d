@@ -3,7 +3,8 @@ import type { FastifyInstance } from 'fastify';
 import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import { OtpCode, User, env } from '@j3d/server-core';
-import { createSession, createUserWithBusiness, destroySession, hashPassword, verifyPassword } from '../lib/auth';
+import { audit } from '../lib/audit';
+import { createSession, createUserWithBusiness, destroySession, hashPassword, requireAuth, verifyPassword } from '../lib/auth';
 import { sendMail } from '../lib/mail';
 
 const email = z.string().trim().toLowerCase().email().max(200);
@@ -95,6 +96,16 @@ export default async function authRoutes(app: FastifyInstance) {
 
   app.post('/auth/logout', async (req, reply) => {
     await destroySession(req, reply);
+    return { ok: true };
+  });
+
+  /** End a "Log in as" session and go back to the admin's own account (see POST /admin/users/:id/impersonate). */
+  app.post('/auth/impersonate/stop', { preHandler: requireAuth }, async (req, reply) => {
+    const admin = req.auth!.impersonator;
+    if (!admin) return reply.code(400).send({ error: 'You are not viewing as another user' });
+    audit(req, 'admin.impersonate.stop', String(req.auth!.user._id), { admin: admin.email });
+    await destroySession(req, reply);
+    await createSession(req, reply, admin._id);
     return { ok: true };
   });
 }

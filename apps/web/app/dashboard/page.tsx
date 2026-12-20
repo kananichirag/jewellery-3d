@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { BRAND } from '@/lib/config';
 import { LogoMark } from '@j3d/ui';
@@ -11,9 +12,44 @@ import { api, compact, type DesignListItem } from '@/lib/api';
 import { pct, type Analytics } from '@/lib/analytics';
 
 const SERIES = [
-  { label: 'Views', color: '#d4b27a' },
-  { label: 'WhatsApp enquiries', color: '#7fcf9a' },
+  { label: 'Views', color: 'var(--chart-1)' },
+  { label: 'WhatsApp enquiries', color: 'var(--chart-2)' },
 ];
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+const greeting = (h: number) => (h < 5 ? 'Good evening' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening');
+
+/** Getting-started checklist: the four steps from upload to a buyer's first view. Hidden once all are done. */
+function Setup({ designs, views, whatsapp }: { designs: DesignListItem[]; views: number | null; whatsapp: boolean }) {
+  const steps = [
+    { done: designs.length > 0, title: 'Upload a CAD file', hint: 'GLB, STL, OBJ or Rhino', href: '/dashboard/upload' },
+    { done: designs.some((d) => d.status === 'published'), title: 'Publish a design', hint: 'Get a link and QR code', href: '/dashboard/designs' },
+    { done: whatsapp, title: 'Add your WhatsApp number', hint: 'Buyers enquire in one tap', href: '/dashboard/settings' },
+    { done: (views ?? 0) > 0, title: 'Get your first view', hint: 'Share the link with a buyer', href: '/dashboard/designs' },
+  ];
+  const count = steps.filter((s) => s.done).length;
+  if (count === steps.length) return null;
+  return (
+    <motion.section className="setup" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: EASE, delay: 0.1 }} aria-label="Getting started">
+      <div>
+        <h3>Getting started</h3>
+        <p>{count} of {steps.length} done. Finish these to start getting enquiries.</p>
+        <div className="meter"><motion.div initial={{ width: 0 }} animate={{ width: `${(count / steps.length) * 100}%` }} transition={{ duration: 0.9, ease: EASE, delay: 0.3 }} /></div>
+      </div>
+      <ol>
+        {steps.map((s, i) => (
+          <motion.li key={s.title} className={s.done ? 'done' : ''} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease: EASE, delay: 0.18 + i * 0.07 }}>
+            <Link href={s.href}>
+              <span className="tick" aria-hidden>{s.done ? <I.check width={12} /> : i + 1}</span>
+              <b>{s.title}</b>
+              <small>{s.done ? 'Done' : s.hint}</small>
+            </Link>
+          </motion.li>
+        ))}
+      </ol>
+    </motion.section>
+  );
+}
 
 export default function Home() {
   const { me } = useMe();
@@ -34,25 +70,22 @@ export default function Home() {
 
   const first = (me.user.name || '').split(' ')[0];
   const max = me.plan.maxDesigns;
+  // The studio renders only after /me loads in the browser, so local time is safe here (no server render to mismatch)
+  const now = new Date();
+  const hour = now.getHours();
+  const today = now.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
     <>
       <section className="welcome">
         <div>
-          <h1>Welcome back{first ? ',' : ''}<br />{first ? <span className="gold-text">{first}!</span> : null}</h1>
-          <p>Let&apos;s bring your jewellery designs to life.</p>
-          <div className="row" style={{ marginTop: 22 }}>
-            <Link href="/dashboard/upload" className="btn gold"><I.upload width={17} /> Upload design</Link>
-            <Link href="/dashboard/analytics" className="btn ghost"><I.chart width={17} /> View analytics</Link>
-          </div>
-        </div>
-        <div className="art relative h-[200px] w-[280px] shrink-0" aria-hidden>
-          <div className="absolute inset-6 rounded-full bg-[radial-gradient(closest-side,rgba(212,178,122,0.22),transparent)]" />
-          <img src="/gems/round.webp" alt="" width={190} height={190} className="absolute top-2 left-12 h-auto w-[180px] animate-float drop-shadow-[0_30px_40px_rgba(0,0,0,0.6)] motion-reduce:animate-none" />
-          <img src="/gems/pear-sm.webp" alt="" width={70} height={70} className="absolute top-0 right-2 h-auto w-[64px] rotate-[24deg] opacity-90" />
-          <img src="/gems/emerald-sm.webp" alt="" width={64} height={64} className="absolute bottom-2 left-0 h-auto w-[58px] -rotate-12 opacity-80 blur-[1px]" />
+          <span className="date">{today}</span>
+          <h1>{greeting(hour)}{first ? <>, <em>{first}</em></> : null}</h1>
+          <p>Here&apos;s how your pieces are doing.</p>
         </div>
       </section>
+
+      {designs !== null && <Setup designs={designs} views={a ? a.totals.views : null} whatsapp={!!me.business.whatsapp} />}
 
       <div className="kpis">
         <div className="kpi">
@@ -73,7 +106,8 @@ export default function Home() {
         <div className="kpi">
           <span className="ico"><I.percent width={19} /></span>
           <span className="v">{a ? pct(a.totals.conversion) : '—'}</span>
-          <span className="k">Conversion rate (enquiries ÷ views)</span>
+          <span className="k">Conversion rate</span>
+          <span className="d">Enquiries ÷ views</span>
         </div>
       </div>
 
@@ -86,7 +120,7 @@ export default function Home() {
           <p className="muted">Loading…</p>
         ) : designs.length === 0 ? (
           <div className="empty">
-            <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.35))' }}><LogoMark size={72} letter={BRAND} /></div>
+            <div style={{ filter: 'drop-shadow(0 0 30px var(--accent-a25))' }}><LogoMark size={72} letter={BRAND} /></div>
             <h2 style={{ marginTop: 22 }}>Your first piece is one upload away</h2>
             <p className="muted" style={{ maxWidth: 440, margin: '0 auto 26px' }}>Upload a GLB, STL, OBJ or Rhino file. About a minute later you&apos;ll have a 360° view to share on WhatsApp.</p>
             <Link href="/dashboard/upload" className="btn gold"><I.upload width={17} /> Upload a CAD file</Link>

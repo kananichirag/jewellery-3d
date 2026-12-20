@@ -1,7 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { api } from '@/lib/api';
+import { api, homeAfterLogin } from '@/lib/api';
 import { GOOGLE_CLIENT_ID } from '@/lib/config';
 
 declare global {
@@ -31,7 +31,7 @@ export function GoogleButton() {
         callback: async ({ credential }) => {
           try {
             await api('/auth/google', { method: 'POST', json: { credential } });
-            router.push('/dashboard');
+            router.push(await homeAfterLogin());
           } catch (e) {
             setErr((e as Error).message);
           }

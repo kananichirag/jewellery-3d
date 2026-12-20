@@ -6,13 +6,15 @@
  *     markup was built against it (inline icons, list spacing, image sizing).
  *   - Legacy area styles (base, components, app) live in the base/components layers, so a Tailwind utility on an
  *     element always wins over them. Class names that clash with utilities were renamed (.wrap, .btn.full, .chart-grid).
- *   - Design tokens come from @j3d/ui/theme.css (imported first in app/layout.tsx). The utilities below point at those
+ *   - Design tokens come from @j3d/ui/theme.css (imported first, in the base layer). The utilities below point at those
  *     CSS variables, so `bg-surface`, `text-ink`, `border-line` … follow the active scheme (.theme-light / .theme-dark).
  */
 @layer theme, base, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' layer(utilities);
 
+/* Design tokens (shared with the viewer). Layered, so the app's light theme on <html> (scheme.css) can override them. */
+@import '@j3d/ui/theme.css' layer(base);
 @import '../styles/base.css' layer(base);
 @import '../styles/components.css' layer(components);
 @import '../styles/app.css' layer(components);

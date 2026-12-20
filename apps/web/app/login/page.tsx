@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { AuthShell, Field } from '@/components/AuthShell';
 import { GoogleButton } from '@/components/GoogleButton';
 import { I } from '@/components/Icons';
-import { api } from '@/lib/api';
+import { api, homeAfterLogin } from '@/lib/api';
 
 export default function Login() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function Login() {
         setMode('code-sent');
         return;
       } else await api('/auth/otp/verify', { method: 'POST', json: { email, code, purpose: 'login' } });
-      router.push('/dashboard');
+      router.push(await homeAfterLogin());
     } catch (e) {
       setErr((e as Error).message);
     } finally {

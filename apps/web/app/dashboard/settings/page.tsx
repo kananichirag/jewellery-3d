@@ -1,4 +1,5 @@
 'use client';
+import { motion } from 'motion/react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { DEFAULT_PLANS } from '@j3d/shared';
@@ -86,7 +87,8 @@ export default function Settings() {
           {TABS.map((t) => {
             const Icon = I[t.icon];
             return (
-              <button key={t.id} className={tab === t.id ? 'on' : ''} onClick={() => go(t.id)}>
+              <button key={t.id} className={tab === t.id ? 'on' : ''} aria-current={tab === t.id ? 'page' : undefined} onClick={() => go(t.id)}>
+                {tab === t.id && <motion.span layoutId="settings-pill" className="nav-pill" transition={{ type: 'spring', stiffness: 360, damping: 34 }} />}
                 <Icon width={17} /> {t.label}
               </button>
             );

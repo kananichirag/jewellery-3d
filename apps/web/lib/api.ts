@@ -24,11 +24,26 @@ export async function api<T = unknown>(path: string, init: RequestInit & { json?
   return (ct.includes('json') ? res.json() : res.arrayBuffer()) as Promise<T>;
 }
 
+/**
+ * Where to go right after signing in: platform admins land on the admin console, everyone else on their studio.
+ * The login endpoints only set the session cookie, so ask /me who just signed in. Falls back to the studio.
+ */
+export async function homeAfterLogin(): Promise<string> {
+  try {
+    const me = await api<{ user: { isAdmin: boolean } }>('/me');
+    return me.user.isAdmin ? '/admin' : '/dashboard';
+  } catch {
+    return '/dashboard';
+  }
+}
+
 export interface Me {
   user: { id: string; email: string; name: string; hasPassword: boolean; hasGoogle: boolean; isAdmin: boolean };
   business: { id: string; name: string; whatsapp: string; website: string; suspended: boolean; brandColor: string; role: string };
   plan: { code: string; name: string; maxDesigns: number | null; maxUploadMb: number; features: { colourOptions: string; watermark: boolean; branding: boolean } };
   usage: { designs: number };
+  /** Set while a platform admin is viewing this account with "Log in as". */
+  impersonatedBy?: { email: string; name: string } | null;
 }
 
 export interface DesignListItem {
