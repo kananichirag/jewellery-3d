@@ -108,7 +108,7 @@ export function PageTransition() {
             exit={{ opacity: 0, y: -24, transition: { duration: 0.35, ease: EASE } }}
             transition={{ duration: 0.5, delay: 0.15, ease: EASE }}
           >
-            <LogoMark size={52} letter={BRAND} />
+            <LogoMark size={52} />
             <span className="font-serif text-[15px] tracking-[0.42em] text-ink-2 uppercase">{BRAND}</span>
             <span className="relative h-px w-28 overflow-hidden bg-line">
               <motion.span

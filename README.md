@@ -1,4 +1,4 @@
-# Jewellery 3D Platform (working name: Facetra)
+# GemOrbi – 3D Jewellery Platform (by LKR Code Orbit)
 
 Jewellers upload a CAD file and get a realistic, protected **360° 3D view** of the piece, with real-looking gold and sparkling diamonds. They share it with buyers as a link, a QR code or a WhatsApp message. Buyers need no app and no login.
 

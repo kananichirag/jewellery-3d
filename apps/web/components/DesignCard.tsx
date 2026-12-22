@@ -15,7 +15,7 @@ export function DesignCard({ d }: { d: DesignListItem }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={`${API}/designs/${d.id}/thumbnail`} alt="" loading="lazy" />
         ) : (
-          <div style={{ opacity: 0.3 }}><LogoMark size={48} letter={BRAND} /></div>
+          <div style={{ opacity: 0.3 }}><LogoMark size={48} /></div>
         )}
         {d.status === 'published' && d.views > 0 && (
           <span className="views"><I.eye width={13} /> {d.views}</span>

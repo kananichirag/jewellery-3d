@@ -8,7 +8,7 @@ import { I } from '@/components/Icons';
 import { PasswordInput } from '@/components/PasswordInput';
 import { useMe } from '@/components/MeContext';
 import { api } from '@/lib/api';
-import { SUPPORT_EMAIL } from '@/lib/config';
+import { BRAND, SUPPORT_EMAIL } from '@/lib/config';
 
 type Tab = 'profile' | 'business' | 'plan' | 'delete';
 const TABS: { id: Tab; label: string; icon: keyof typeof I }[] = [
@@ -19,8 +19,8 @@ const TABS: { id: Tab; label: string; icon: keyof typeof I }[] = [
 ];
 
 const PLAN_COPY: Record<string, { blurb: string; points: string[] }> = {
-  free: { blurb: 'For trying it out', points: ['5 designs', 'Metal colour choices for buyers', 'WhatsApp enquiries', 'Small Facetra mark on links'] },
-  pro: { blurb: 'For growing jewellers', points: ['100 designs', 'Metal and stone choices for buyers', 'Your brand name and colour', 'No Facetra mark', 'Uploads up to 100 MB'] },
+  free: { blurb: 'For trying it out', points: ['5 designs', 'Metal colour choices for buyers', 'WhatsApp enquiries', `Small ${BRAND} mark on links`] },
+  pro: { blurb: 'For growing jewellers', points: ['100 designs', 'Metal and stone choices for buyers', 'Your brand name and colour', `No ${BRAND} mark`, 'Uploads up to 100 MB'] },
   business: { blurb: 'For manufacturers and chains', points: ['Unlimited designs', 'Everything in Pro', 'Team members (coming soon)', 'Priority support'] },
 };
 

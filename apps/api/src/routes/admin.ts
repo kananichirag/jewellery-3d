@@ -1,5 +1,5 @@
 /**
- * Platform admin console API (Facetra team only).
+ * Platform admin console API (GemOrbi team only).
  * Every route needs a logged-in user with users.role = 'admin' (grant with `pnpm make-admin <email>`).
  * Admins see business names, owner emails and counts. They never see CAD files or WhatsApp numbers.
  */

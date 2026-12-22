@@ -7,11 +7,9 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import FinalCta from '@/components/site/FinalCta';
 import { PROTECTION_LEVELS } from '@/components/site/content';
 import { SectionHead, fire, gold, IconBadge } from '@/components/site/ui';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Security',
-  description: 'How every jewellery design is protected: per-file encryption, encrypted streaming, short-lived tokens, randomised parts and per-account watermarks.',
-};
+export const metadata = pageMeta('/security', 'How Your Jewellery Designs Stay Protected', 'How every jewellery design is protected: per-file encryption, encrypted streaming, short-lived tokens, randomised parts and per-account watermarks. Your CAD file is never shared.');
 
 /** Each step is what the code does today (apps/api, apps/worker, packages/server-core). */
 const JOURNEY = [

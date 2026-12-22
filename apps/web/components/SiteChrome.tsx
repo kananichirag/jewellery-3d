@@ -4,7 +4,7 @@ import { I } from '@/components/Icons';
 import { PageTransition } from '@/components/motion/PageTransition';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
 import { BackToTop, FooterWordmark } from '@/components/site/FooterBits';
-import { BRAND, SUPPORT_EMAIL, SUPPORT_WHATSAPP } from '@/lib/config';
+import { BRAND, COMPANY, SUPPORT_EMAIL, SUPPORT_WHATSAPP } from '@/lib/config';
 
 // The header is interactive (mobile menu, scroll state), so it lives in a client component
 export { SiteNav } from '@/components/SiteNav';
@@ -120,7 +120,10 @@ export function SiteFooter() {
 
         {/* base line */}
         <div className="grid gap-5 border-t border-line py-7 text-[12.5px] text-muted lg:grid-cols-[1fr_auto_1fr] lg:items-center">
-          <span>© {new Date().getFullYear()} {BRAND}. Made for jewellers in India.</span>
+          <span>
+            © {new Date().getFullYear()} {BRAND} by{' '}
+            <a href={COMPANY.url} target="_blank" rel="noopener" className="text-ink-2 underline decoration-line-strong underline-offset-4 hover:text-gold">{COMPANY.name}</a>. Made for jewellers in India.
+          </span>
           <ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0">
             {TRUST.map(({ icon: Icon, label }) => (
               <li key={label} className="inline-flex items-center gap-1.5">

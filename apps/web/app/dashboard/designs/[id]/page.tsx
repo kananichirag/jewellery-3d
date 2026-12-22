@@ -257,13 +257,13 @@ export default function Studio() {
   const stoneKeys = useMemo(() => parts.filter((p) => p.partType === 'stone').map((p) => p.meshKey), [parts]);
 
   if (err && !d) return <div className="s-state error">{err}</div>;
-  if (!d) return <div className="s-state"><div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} letter={BRAND} /></div></div>;
+  if (!d) return <div className="s-state"><div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} /></div></div>;
 
   if (d.status === 'processing' || d.status === 'failed') {
     return (
       <div className="s-state">
         <div className="card">
-          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.4))' }}><LogoMark size={64} letter={BRAND} /></div>
+          <div style={{ filter: 'drop-shadow(0 0 30px rgba(212,178,122,.4))' }}><LogoMark size={64} /></div>
           <h2 style={{ margin: 0 }}>{d.title}</h2>
           {d.status === 'processing' ? (
             <>
@@ -495,7 +495,7 @@ export default function Studio() {
                 </>
               ) : (
                 <div className="share-hero" style={{ textAlign: 'center', justifyItems: 'center' }}>
-                  <LogoMark size={48} letter={BRAND} />
+                  <LogoMark size={48} />
                   <h3 style={{ margin: 0 }}>Not live yet</h3>
                   <p className="help" style={{ margin: 0 }}>Publish to get a link, a QR card and a ready-to-send WhatsApp message.</p>
                   <button className="btn gold" disabled={busy} onClick={() => publish(true)}><I.sparkle width={16} /> Publish now</button>

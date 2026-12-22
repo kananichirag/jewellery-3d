@@ -69,7 +69,7 @@ Render and Vercel build from GitHub, so the new files (`render.yaml`, `infra/ren
    | Key | Value |
    |---|---|
    | `VITE_API_ORIGIN` | `https://facetra-api.onrender.com` |
-   | `VITE_BRAND_NAME` | `Facetra` |
+   | `VITE_BRAND_NAME` | `GemOrbi` |
 
 4. **Deploy.** Note the address it gets (e.g. `https://facetra-viewer.vercel.app`). If it differs from what you entered in step 2, update `VIEWER_ORIGIN` on Render. Render redeploys by itself.
 
@@ -82,7 +82,7 @@ Render and Vercel build from GitHub, so the new files (`render.yaml`, `infra/ren
    | `NEXT_PUBLIC_API_ORIGIN` | `/api` |
    | `API_PROXY_TARGET` | `https://facetra-api.onrender.com` |
    | `NEXT_PUBLIC_VIEWER_ORIGIN` | `https://facetra-viewer.vercel.app` |
-   | `NEXT_PUBLIC_BRAND_NAME` | `Facetra` |
+   | `NEXT_PUBLIC_BRAND_NAME` | `GemOrbi` |
 
 2. **Deployments** → newest deployment → **⋯** → **Redeploy**. These values are baked in when the site is built, so they only take effect after a redeploy.
 3. Check: `https://facetra3djewel.vercel.app/api/health` should show `{"ok":true}`. If it's slow the first time, Render was asleep.
@@ -113,6 +113,25 @@ Render's free plan gives 750 hours a month, enough for one service to run all mo
 
 1. Sign up at <https://cron-job.org> (free).
 2. **Create cronjob.** URL `https://facetra-api.onrender.com/health`, schedule **every 10 minutes**. Save.
+
+## Step 8: Your own address (gemorbi.lkrcodeorbit.tech)
+
+| Part | Address |
+|---|---|
+| Website + studio | `https://gemorbi.lkrcodeorbit.tech` |
+| Buyer viewer | `https://view.gemorbi.lkrcodeorbit.tech` |
+
+1. Vercel → website project → **Settings** → **Domains** → add `gemorbi.lkrcodeorbit.tech`. Vercel shows the DNS record it needs (a **CNAME**).
+2. Vercel → viewer project → **Settings** → **Domains** → add `view.gemorbi.lkrcodeorbit.tech`.
+3. At the company that manages `lkrcodeorbit.tech` DNS, add the two CNAME records exactly as Vercel shows them. If the domain's DNS is already on Vercel, Vercel adds them itself. Wait until both show **Valid Configuration**.
+4. Website project → **Environment Variables**: set `NEXT_PUBLIC_SITE_URL=https://gemorbi.lkrcodeorbit.tech` and `NEXT_PUBLIC_VIEWER_ORIGIN=https://view.gemorbi.lkrcodeorbit.tech`.
+5. Render → **facetra-api** → **Environment**: `APP_ORIGIN=https://gemorbi.lkrcodeorbit.tech`, `VIEWER_ORIGIN=https://view.gemorbi.lkrcodeorbit.tech`. Save (Render redeploys).
+6. **Redeploy** both Vercel projects (frontend values are baked in at build time).
+7. Check `https://gemorbi.lkrcodeorbit.tech/api/health`, log in, publish a design, and open its link.
+
+After the switch, everyone logs in again (the cookie belongs to the old address), and links shared on the old viewer address stop loading their 3D model, because the API accepts only one viewer address. Re-share them.
+
+For search: add the site to **Google Search Console** (and Bing Webmaster Tools), verify it, and submit `https://gemorbi.lkrcodeorbit.tech/sitemap.xml`.
 
 ## If something goes wrong
 

@@ -13,6 +13,13 @@ import Pricing from '@/components/site/home/Pricing';
 import Protection from '@/components/site/home/Protection';
 import Stats from '@/components/site/home/Stats';
 import { SectionHead, gold } from '@/components/site/ui';
+import { BRAND } from '@/lib/config';
+import { DESCRIPTION, TAGLINE, faqJsonLd, ld } from '@/lib/seo';
+
+export const metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: BRAND, locale: 'en_IN', url: '/', title: `${BRAND} – ${TAGLINE}`, description: DESCRIPTION },
+};
 
 /**
  * Home. Rhythm: ivory (Maison) for story and proof, black velvet (Vitrine) wherever metal and stones must shine.
@@ -22,6 +29,7 @@ import { SectionHead, gold } from '@/components/site/ui';
 export default function Home() {
   return (
     <MarketingPage>
+      <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqJsonLd())} />
       <Scene enter="none" exit="lift"><Hero /></Scene>
       <Scene enter="zoom" exit="fade"><Stats /></Scene>
       <Scene panel enter="case" exit="curtain">

@@ -6,8 +6,9 @@ import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal';
 import FloatingGems from '@/components/site/FloatingGems';
 import { SectionHead, gold, IconBadge } from '@/components/site/ui';
 import { BRAND, SUPPORT_EMAIL, SUPPORT_WHATSAPP } from '@/lib/config';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = { title: 'Contact', description: `Talk to the ${BRAND} team about 3D jewellery viewers for your shop, brand or manufacturing house.` };
+export const metadata = pageMeta('/contact', 'Contact', `Talk to the ${BRAND} team about 3D jewellery viewers for your shop, brand or manufacturing house.`);
 
 /**
  * Contact. There is no form backend, so this page only offers channels that really reach someone:

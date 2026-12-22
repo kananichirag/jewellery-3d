@@ -65,7 +65,7 @@ export default function MyDesigns() {
         <p className="muted">Loading your collection…</p>
       ) : designs.length === 0 ? (
         <div className="empty">
-          <div style={{ filter: 'drop-shadow(0 0 30px var(--accent-a25))' }}><LogoMark size={72} letter={BRAND} /></div>
+          <div style={{ filter: 'drop-shadow(0 0 30px var(--accent-a25))' }}><LogoMark size={72} /></div>
           <h2 style={{ marginTop: 22 }}>No designs yet</h2>
           <p className="muted" style={{ maxWidth: 440, margin: '0 auto 26px' }}>Upload a GLB, STL, OBJ or Rhino file to create your first 360° view.</p>
           <Link href="/dashboard/upload" className="btn gold"><I.upload width={17} /> Upload a CAD file</Link>

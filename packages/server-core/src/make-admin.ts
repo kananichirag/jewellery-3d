@@ -1,4 +1,4 @@
-/** pnpm make-admin <email> [--remove] – give (or take away) Facetra admin console access. */
+/** pnpm make-admin <email> [--remove] – give (or take away) GemOrbi admin console access. */
 import { connectDb, disconnectDb } from './index';
 import { User } from './models';
 

@@ -22,7 +22,7 @@ const b64key = z
 
 const schema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  BRAND_NAME: z.string().default('Facetra'),
+  BRAND_NAME: z.string().default('GemOrbi'),
   PUBLIC_DOMAIN: z.string().default('yourdomain.com'),
   APP_ORIGIN: z.string().url(),
   API_ORIGIN: z.string().url(),

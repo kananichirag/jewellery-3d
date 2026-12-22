@@ -29,7 +29,7 @@ export function MeProvider({ children }: { children: React.ReactNode }) {
   if (!me)
     return (
       <div className="boot">
-        <div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} letter={BRAND} /></div>
+        <div style={{ animation: 'pulse 1.4s infinite' }}><LogoMark size={56} /></div>
       </div>
     );
   return <MeContext.Provider value={{ me, reload }}>{children}</MeContext.Provider>;

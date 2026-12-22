@@ -20,7 +20,7 @@ function Gate({ children }: { children: React.ReactNode }) {
     return (
       <div className="boot">
         <div className="empty" style={{ maxWidth: 480 }}>
-          <LogoMark size={56} letter={BRAND} />
+          <LogoMark size={56} />
           <h2 style={{ marginTop: 18 }}>Admins only</h2>
           <p className="muted">This area is for the platform team. Run <code>pnpm make-admin {me.user.email}</code> on the server to get access.</p>
           <Link href="/dashboard" className="btn gold">Back to my studio</Link>

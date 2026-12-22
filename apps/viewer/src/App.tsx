@@ -4,7 +4,7 @@ import { JewelleryStage, parseGlb, type StageHandle } from '@j3d/materials';
 import { STAGE_BACKGROUND, metalById, stoneById, type ViewerConfig } from '@j3d/shared';
 import { LogoMark, MetalSwatch, StoneSwatch } from '@j3d/ui';
 
-const BRAND = import.meta.env.VITE_BRAND_NAME || 'Facetra';
+const BRAND = import.meta.env.VITE_BRAND_NAME || 'GemOrbi';
 const params = new URLSearchParams(location.search);
 /** ?q=fast|high forces a quality mode (support / testing) */
 const forcedQuality = (['fast', 'high'] as const).find((q) => q === params.get('q'));

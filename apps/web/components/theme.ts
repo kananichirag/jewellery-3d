@@ -12,6 +12,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 export type ThemePref = 'light' | 'dark' | 'system';
 export type Theme = 'light' | 'dark';
 
+// Storage key kept from the first brand name, so existing users keep their choice.
 export const THEME_KEY = 'facetra-theme';
 
 /** Runs before paint (inlined in <head>): keep it tiny, dependency-free and in sync with resolve() below. */

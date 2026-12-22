@@ -24,6 +24,7 @@ export const PLANS = [
 ] as const;
 
 export const FAQS = [
+  [`What is ${BRAND}?`, `${BRAND} is a 3D jewellery platform by LKR Code Orbit in Surat, India. You upload a jewellery CAD file and get a realistic, protected 360° view that buyers open from a link, a QR code or WhatsApp, and you can change metals, stones and price in the studio.`],
   ['Do my buyers need to install an app?', 'No. Your link opens in any phone or computer browser. The 3D view runs on the buyer’s own device, with no login and no download.'],
   ['Which CAD files can I upload?', 'GLB or GLTF work best because they keep part names. STL and OBJ work too: we split single meshes into parts and group identical stones. Rhino and MatrixGold .3dm files work when saved with render meshes; for JewelCAD, export STL. Uploads can be up to 25 MB on Free and 100 MB on paid plans.'],
   ['Can someone download my production file?', 'Your original file never leaves our server. Buyers receive a separate viewer copy, streamed in encrypted pieces and decrypted only in memory, with randomised part names and an invisible watermark per account.'],

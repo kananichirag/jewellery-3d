@@ -8,11 +8,9 @@ import FinalCta from '@/components/site/FinalCta';
 import FloatingGems from '@/components/site/FloatingGems';
 import { AUDIENCES, STEPS } from '@/components/site/content';
 import { SectionHead, gold } from '@/components/site/ui';
+import { pageMeta } from '@/lib/seo';
 
-export const metadata = {
-  title: 'Solutions',
-  description: 'Live 3D jewellery for retail jewellers, manufacturers and wholesalers, and CAD designers: share every design as a protected 360° view.',
-};
+export const metadata = pageMeta('/solutions', '3D Jewellery Viewer for Retailers, Manufacturers & CAD Designers', 'Live 3D jewellery for retail jewellers, manufacturers and wholesalers, and CAD designers: share every design as a protected 360° view by link, QR code or WhatsApp.');
 
 const COMPARE = [
   ['Ready before casting', 'No', 'Yes', 'Yes'],

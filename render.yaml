@@ -14,7 +14,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: BRAND_NAME
-        value: Facetra
+        value: GemOrbi
       # Fill these in on Render (sync: false = asked for during setup, never stored in git)
       - key: MONGODB_URI
         sync: false

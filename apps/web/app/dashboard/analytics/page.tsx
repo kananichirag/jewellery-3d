@@ -78,7 +78,7 @@ export default function AnalyticsPage() {
         <div className="panel-head"><h3>By design</h3></div>
         {a && a.designs.length === 0 ? (
           <div className="empty-row">
-            <LogoMark size={40} letter={BRAND} />
+            <LogoMark size={40} />
             <p>No designs yet. <Link href="/dashboard/upload" className="linkish">Upload one</Link></p>
           </div>
         ) : (
@@ -95,7 +95,7 @@ export default function AnalyticsPage() {
                         {d.hasThumbnail
                           // eslint-disable-next-line @next/next/no-img-element
                           ? <img className="mini-thumb" src={`${API}/designs/${d.id}/thumbnail`} alt="" />
-                          : <span className="mini-thumb none"><LogoMark size={20} letter={BRAND} /></span>}
+                          : <span className="mini-thumb none"><LogoMark size={20} /></span>}
                         <b>{d.title}</b>
                       </Link>
                     </td>

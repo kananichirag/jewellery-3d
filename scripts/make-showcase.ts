@@ -252,7 +252,7 @@ hoopY(prongs, 3.3, C_GIRDLE_Y - 1.6, 0.2, 0.24, 120, 14, 2);
 
 // ── Write OBJ ───────────────────────────────────────────────────
 const groups = [shank, halo, prongs, beads, dCentre, dHalo, dPave];
-let obj = '# Facetra demo: halo engagement ring with micro pavé (units: mm)\n';
+let obj = '# GemOrbi demo: halo engagement ring with micro pavé (units: mm)\n';
 let base = 1;
 for (const g of groups) {
   obj += `o ${g.name}\ng ${g.name}\n`;
@@ -270,7 +270,7 @@ for (const g of groups) console.log(`  ${g.name.padEnd(15)} ${g.faces.length.toL
 {
   const g = new Group('Diamond');
   brilliant(g, [0, 0, 0], 10, [0.35, 1, 0.2], rad(10));
-  let o = '# Facetra demo: round brilliant (units: mm)\no Diamond\ng Diamond\n';
+  let o = '# GemOrbi demo: round brilliant (units: mm)\no Diamond\ng Diamond\n';
   for (const v of g.verts) o += `v ${v[0].toFixed(5)} ${v[1].toFixed(5)} ${v[2].toFixed(5)}\n`;
   for (const f of g.faces) o += `f ${f[0] + 1} ${f[1] + 1} ${f[2] + 1}\n`;
   writeFileSync('samples/diamond.obj', o);

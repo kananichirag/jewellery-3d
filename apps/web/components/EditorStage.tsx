@@ -34,7 +34,7 @@ const EditorStage = forwardRef<StageHandle, Props>(function EditorStage({ design
   if (!model)
     return (
       <div className="s-loading">
-        <div><LogoMark size={54} letter={BRAND} /></div>
+        <div><LogoMark size={54} /></div>
       </div>
     );
   return <JewelleryStage ref={ref} model={model} preserveDrawingBuffer {...p} />;

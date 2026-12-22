@@ -1,4 +1,6 @@
-# Facetra brand and UI plan (v2)
+# GemOrbi brand and UI plan (v2)
+
+> The brand was renamed from Facetra to GemOrbi (Dec 2026). The logo is now a gem in orbit; see `packages/ui/src/Logo.tsx`.
 
 ## 1. What competitors do
 
